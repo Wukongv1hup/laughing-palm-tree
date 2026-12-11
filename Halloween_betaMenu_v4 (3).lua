@@ -1,0 +1,2356 @@
+-- HALLOWEEN HUB - MERGED SCRIPT
+-- Gộp cấu hình + loading screen + menu vào một file.
+-- Thứ tự chạy: cấu hình/loading trước, giao diện menu sau.
+
+local ENV = (type(getgenv) == "function" and getgenv()) or _G
+ENV.Halloween = {
+
+	-- ========== SETTING ==========
+	Setting = {
+		["Language"] = "Tiếng Việt", -- Options: "Tiếng Việt" | "English"
+		["Auto Translate"] = true,
+		["Auto Load Script"] = false,
+		["Auto rejoin Disconnect"] = false,
+		["Auto Reset Character"] = false,
+		["Boost Fps"] = false, -- đồ họa nhẹ hơn: vật liệu đơn giản, bỏ decal/texture
+		["Fix Lag"] = false, -- bỏ hiệu ứng (particle, trail, beam), tắt bóng đổ, giảm chất lượng đồ họa
+		["White Screen"] = false,
+		["Black Screen"] = false,
+		["Clear Map"] = false, -- ẩn đá / tảng đá trên map (chỉ ẩn hình, va chạm giữ nguyên)
+		["Remove Notifications"] = false,
+		["Item Notifications"] = true, -- thông báo khi nhận vật phẩm mới
+		["Event Notifications"] = true, -- thông báo khi có đảo / boss / sự kiện xuất hiện
+		["Fist Timer Minutes"] = 30, -- chu kỳ (phút) để ước tính Fist of Darkness / God's Chalice theo giờ server (số giả định, tự chỉnh)
+		["Noti Profile"] = false,
+		["Full Bright"] = false,
+		["Interface Theme"] = "Halloween",
+		["Menu Keybind"] = "LeftControl",
+	},
+
+	-- ========== CUSTOMIZE (vị trí menu / logo) ==========
+	Customize = {
+		["Menu Position"] = "Center", -- Center | Top Left | Top | Top Right | Bottom Left | Bottom | Bottom Right
+		["Menu Offset X"] = 0,
+		["Menu Offset Y"] = 0,
+		["Menu Scale"] = 100, -- % (50 - 130)
+		["Logo Position"] = "Left", -- Left | Right | Top | Bottom
+		["Logo Size"] = 44,
+		["Logo Draggable"] = true,
+		["Logo Spin"] = true,
+		["Logo Glow"] = true,
+	},
+
+	-- ========== FARM ==========
+	Farm = {
+		["Start Farm"] = false,
+		["Farm Material"] = false,
+		["Kill Mob"] = false,
+		["Bring Mob"] = true,
+		["Bring Mob Count"] = 6,
+		["Auto Factory"] = false,
+		["Auto Collect Bone"] = false,
+		["Ignore Collect Bone"] = false,
+		["Auto Collect Berry"] = false,
+		["Auto Farm Ectoplasm"] = false,
+		["Auto Farm Ken"] = false,
+		["Auto Farm Upgrade Materials"] = false,
+		["Farm Quest Bone"] = false,
+		["Farm Quest Cake"] = false,
+
+		-- Farm Level
+		["Auto Farm Level"] = false,
+		["Auto Farm Nearest"] = false,
+		["Auto Accept Quest Level"] = true,
+		["Hop Server When No Mob"] = false,
+		["Farm Level Quest Fly"] = true,
+	},
+
+	-- ========== MASTERY ==========
+	Mastery = {
+		["Farm Mastery"] = false,
+		["Auto Farm Mastery 600 Melees"] = false,
+		["Auto Farm Mastery 600 Sword In Inventory"] = false,
+		["Auto Farm Mastery Fruit"] = false,
+		["Auto Farm Mastery Gun"] = false,
+		["Mastery Fly Up"] = true,
+	},
+
+	-- ========== SETTING FARM ==========
+	["Setting Farm"] = {
+		["Select Weapon"] = "Blox Fruit", -- Melee | Blox Fruit | Sword | Gun (bấm để đổi)
+		["Auto Equip Selected Weapon"] = true, -- tự cầm loại vũ khí đã chọn
+		["Auto Click"] = true,
+		["Attack No Animation "] = true,
+		["Double Damage (Blox Fruit)"] = true,
+		["Use Skills + M1"] = false,
+		["Use skill fast dont hold"] = false,
+		["Auto Dodge Skill Mobs"] = false,
+		["Auto Attack All Mob and Boss"] = false,
+		["Kill Aura With DragonStorm"] = false,
+		["Fast Kill Aura Dragon Storm (RISK)"] = false,
+		["Kill Aura Only Raid And Volcano"] = false,
+		["Distance Farm Aura"] = 300,
+		["Time Delay Kill"] = 5,
+		["Health %"] = 40,
+		["Attack By DragonStorm"] = false,
+		["Attack By Soul Guitar"] = false,
+		["Attack M1 Fruits"] = true,
+		["Double Attack"] = true,
+		["Damage Aura"] = false,
+		["Mob Aura"] = false,
+		["Dodge No CD"] = false,
+		["Distance X"] = -100,
+		["Distance Y"] = 15,
+		["Distance Z"] = 0,
+		["Kill At"] = 25,
+	},
+
+	-- ========== PVP ==========
+	PvP = {
+		["Auto Aimbot"] = false,
+		["Auto Aimbot Gun"] = false,
+		["Aim Soru Body"] = false,
+		["Use Skill when Kill Player"] = false,
+		["Just Use Skill when Player Active Ken"] = false,
+		["Kill players When complete Trial"] = false,
+		["ESP Player"] = true,
+		["% Health Player"] = 40,
+		["Aimbot Skill"] = false,
+		["Allow Attack Players"] = true,
+		["Auto Kill Player V4"] = false,
+		["Auto Turn On PvP"] = false,
+	},
+
+	-- ========== MELEE STYLE ==========
+	Melee = {
+		["Auto Death Step"] = false,
+		["Auto Dragon Talon"] = false,
+		["Auto Electric Claw"] = false,
+		["Auto Godhuman"] = false,
+		["Auto Superhuman"] = false,
+		["Auto Sharkman Karate"] = false,
+	},
+
+	-- ========== ESCAPE ==========
+	Escape = {
+		["Escape Dungeon Skills"] = true,
+		["Escape Rough Sea"] = true,
+		["Escape Sea Beast"] = true,
+		["Escape Terror Shark"] = false,
+		["Escape Tyrant Skills"] = true,
+	},
+
+	-- ========== SKILLS ==========
+	Skills = {
+		["Select Skills Blox Fruit"] = {
+			["X"] = true,
+			["C"] = true,
+			["Z"] = true,
+			["V"] = false,
+			["F"] = true
+		},
+		["Select Skills Melee"] = {
+			["X"] = true,
+			["C"] = true,
+			["Z"] = true
+		},
+		["Select Skills Sword"] = {
+			["Z"] = true,
+			["X"] = true
+		},
+		["Select Skills Gun"] = {
+			["Z"] = true,
+			["X"] = true
+		},
+		["Hold Z"] = 0,
+		["Hold X"] = 0,
+		["Hold C"] = 0,
+		["Hold V"] = 0,
+		["Holding Skill"] = false,
+	},
+
+	-- ========== STATS ==========
+	Stats = {
+		["Auto Stats"] = true,
+		["Select Stats"] = {
+			["Defense"] = true
+		},
+	},
+
+	-- ========== PLAYER ==========
+	Player = {
+		["Change WalkSpeed"] = false,
+		["Input WalkSpeed"] = 200,
+		["Change JumpPower"] = false,
+		["Input JumpPower"] = 200,
+		["Walk On Water "] = true,
+		["Noclip"] = false,
+		["Fly"] = false,
+		["Inf Geppo"] = false,
+		["Inf Soru"] = false,
+	},
+
+	-- ========== TELEPORT / MOVEMENT ==========
+	Movement = {
+		["Use Portal Teleport"] = true,
+		["Use Home Teleport"] = true,
+		["Use Method Teleport"] = false,
+		["Teleport Player"] = false,
+		["Teleport Y"] = false,
+		["Distance Teleport Y"] = 800,
+		["Teleport Acient Clock"] = false,
+		["Teleport Frozen Dimension"] = false,
+		["Tween Safe if have Items"] = true,
+		["FastTween (risk)"] = false,
+		["FastTween Speed"] = 350,
+		["Protect Height"] = 200,
+		["Protect Boat"] = false,
+		["Allow Fast Teleport"] = true,
+		["Auto Tween Speed"] = true,
+	},
+
+	-- ========== QUEST ==========
+	Quest = {
+		["Auto Quest [Katakuri/Bone/Tyrant]"] = true,
+		["Auto Quest Dragon Hunter"] = false,
+		["Auto Quest Dojo Trainer"] = false,
+		["Auto Secret Quest"] = false,
+		["Auto Secret Quest Boss"] = false,
+		["Auto Secret Quest Side"] = false,
+		["Auto Sharkman Master"] = false,
+		["Auto Eat Fruit To Do Quest"] = false,
+		["Auto Accept Boss Quest"] = false,
+		["Auto Bartilo Quest"] = false,
+		["Auto Citizen Quest"] = false,
+		["Auto Dressrosa Quest"] = false,
+		["Auto Ken V2 Quest"] = false,
+		["Auto Zou Quest"] = false,
+	},
+
+	-- ========== WORLD ==========
+	World = {
+		["Auto New World"] = false,
+		["Auto Third World"] = false,
+	},
+
+	-- ========== BOSS ==========
+	Boss = {
+		["Kill Boss"] = false,
+		["Kill All Boss"] = false,
+		["Auto Elite Hunter"] = false,
+		["Summon Dough King"] = false,
+		["Attack Dough King"] = false,
+		["Summon Darkbeard"] = false,
+		["Attack Darkbeard"] = false,
+		["Summon Soul Reaper"] = false,
+		["Attack Soul Reaper"] = false,
+		["Auto Summon Rip Indra"] = false,
+		["Attack Rip Indra"] = false,
+		["Auto Summon Soul Ember"] = false,
+		["Ignore Attack Katakuri"] = false,
+		["Ignore Summon and Attack Tyrant of the sky"] = false,
+		["Max Missing Tyrant Eyes"] = 0,
+		["Auto Awakened Bosses"] = false,
+		["Awakened Boss Hop"] = false,
+		["Awakened Boss Mode"] = "Farm Repeatedly",
+		["Auto Farm Cake Prince"] = false,
+		["Auto Farm Law Boss"] = false,
+		["Auto Farm Tyrant"] = true,
+		["Farm Elite Indra"] = false,
+	},
+
+	-- ========== FRUIT ==========
+	Fruit = {
+		["Teleport To Fruit"] = false,
+		["Teleport To Fruit Natural Only"] = false,
+		["Teleport To Fruit [ Hop Server ]"] = false,
+		["Instant Collect Fruit (RISK)"] = false,
+		["Auto Store Fruit"] = false,
+		["Drop Fruit When Inv Full"] = false,
+		["Auto Awake Fruit"] = false,
+		["Random Devil Fruit"] = false,
+		["Buy Blox Fruit Sniper Shop"] = false,
+		["Get Fruit In Inventory Low Beli"] = false,
+		["Auto Find Fruit"] = false,
+		["Auto Snipe Fruit"] = false,
+		["Auto Unstore Fruit"] = false,
+		["Fruit Price"] = "",
+	},
+
+	-- ========== SWORD ==========
+	Sword = {
+		["Auto Saber"] = false,
+		["Auto Yama"] = false,
+		["Auto Tushita"] = false,
+		["Auto CDK"] = false,
+		["Auto TTK"] = false,
+		["Auto Soul Guitar"] = false,
+		["Auto Dark Blade V3"] = false,
+		["Auto Yoru Mini"] = false,
+		["Auto Yoru Mini (Hop Server)"] = false,
+		["Auto Buy Legendary Sword"] = false,
+		["Auto Dark Blade V2"] = false,
+		["Auto Midnight Blade"] = false,
+		["Auto Rengoku"] = false,
+		["Auto SGT"] = false,
+	},
+
+	-- ========== INVENTORY ==========
+	Inventory = {
+		["Auto Upgrade Sword Inventory"] = false,
+		["Auto Upgrade Gun Inventory"] = false,
+	},
+
+	-- ========== HAKI ==========
+	Haki = {
+		["Auto Turn On Buso"] = true, -- tự bật Haki Vũ trang (Buso) khi vào game / hồi sinh
+		["Auto Get Rainbow Haki"] = false,
+		["Auto Touch Pad Haki"] = false,
+		["Auto Buy Haki Color"] = false,
+		["Start Craft Haki Skin"] = false,
+		["Craft All Haki Skins"] = false,
+	},
+
+	-- ========== OBSERVATION ==========
+	Observation = {
+		["Auto Turn On Observation"] = true, -- tự bật Haki Quan sát (Ken) khi vào game / hồi sinh
+		["Auto UP Observation V2"] = false,
+		["Farm Observation"] = false,
+		["Farm Observation [ Hop Server ]"] = false,
+		["Farm Observation Hop Delay"] = 3,
+	},
+
+	-- ========== RACE ==========
+	Race = {
+		["Auto Turn On V3"] = false,
+		["Auto Turn On V3 Near Door"] = false,
+		["Auto Turn On V4"] = true,
+		["Select Gear V4"] = "Omega",
+		["Auto Choose Gears"] = false,
+		["Auto Buy Gear"] = false,
+		["Auto Upgrade Race V2-V3"] = false,
+		["Auto Pull Lever"] = false,
+		["Auto Trial"] = false,
+		["Multi Trial"] = false,
+		["Stack Train With Trial Race"] = false,
+		["Auto Finish Train Quest"] = false,
+		["Auto Get Ghoul"] = false,
+		["Auto Get Cyborg"] = false,
+		["Auto Get Fully Cyborg"] = false,
+		["Auto Get Cyborg Hop Collect Chest"] = false,
+		["Auto Active Race With Host"] = false,
+		["Auto Teleport To Door"] = false,
+	},
+
+	-- ========== DRACO ==========
+	Draco = {
+		["Auto Trial Draco"] = false,
+		["Fully Trial Draco"] = false,
+		["Auto Upgrade Race V2-V3 Draco"] = false,
+		["Auto Buy Gear Draco"] = false,
+		["Auto Finish Train Draco Quest"] = false,
+		["Auto Choose Gear Draco"] = false,
+		["Draco Train Mode"] = "",
+		["Draco V3 Terror Skill"] = "C,X,Z",
+		["Draco V3 Terror Weapon"] = "Melee",
+	},
+
+	-- ========== RAID ==========
+	Raid = {
+		["Auto Raid"] = false,
+		["Auto Multi Raid"] = false,
+		["Auto Pirate Raid"] = false,
+		["Account Buy Chip"] = false,
+		["Account Pick Slot Raid"] = false,
+		["Auto Buy Chip and Attack Law"] = false,
+		["InstantKill Island 4-5 Raid"] = false,
+		["Ignore Ship Raid Sea 2"] = true,
+		["Auto Castle Raid"] = false,
+		["Auto Start Raid"] = false,
+	},
+
+	-- ========== DUNGEON ==========
+	Dungeon = {
+		["Auto Join Dungeon"] = false,
+		["Auto Attack Dungeon"] = false,
+		["Auto Pick Card Dungeon"] = false,
+		["Account Start Dungeon"] = false,
+		["Min Player Join Dungeon"] = 2,
+		["Spam Join"] = false,
+		["Instant Kill Boss Dungeon (RISK)"] = false,
+		["Auto Reconnect Dungeon"] = false,
+		["Auto TP Dungeon Hub"] = false,
+		["Instant Teleport To Hub After Result"] = false,
+		["Party Dungeon Enabled"] = false,
+		["Party Dungeon Host"] = "",
+		["Party Dungeon Members"] = "",
+	},
+
+	-- ========== BOAT ==========
+	Boat = {
+		["Auto Buy Boat Beast Hunter"] = false,
+		["Use Your Boat Beast Hunter"] = false,
+		["Reset Character Buy Boat"] = false,
+		["Auto Repair Ur Ship"] = false,
+		["Change Speed Boat"] = false,
+		["Value Speed Boat"] = 200,
+		["Speed Boat Auto Drive"] = 300,
+		["Fly Boat"] = false,
+		["Value Speed Fly Boat"] = 250,
+		["Fly Height"] = 100,
+		["FastTweenBoat (risk)"] = false,
+		["FastTweenBoat Speed"] = 330,
+		["Drive Boat To Hydra"] = false,
+		["Drive Boat To Tiki"] = false,
+		["Tween Boat To Frozen Dimension"] = false,
+		["Teleport Boat Other CFrame if Rough Sea"] = false,
+		["Will Back When over 10km"] = false,
+		["Boat Repair Health"] = 50,
+		["Boat Repair No Sea Event"] = true,
+		["Dojo Continuous Sailing"] = true,
+	},
+
+	-- ========== SEA EVENT ==========
+	SeaEvent = {
+		["Auto Sea Event"] = false,
+		["Auto Sea Event With Friend"] = false,
+		["Select Sea Events"] = {
+			["Only Farm Ship Brigade"] = true
+		},
+		["Tween Until Have Sea Event"] = false,
+		["Use Dragonstorm For Sea Event"] = false,
+		["Use Click M1 Fruit For Sea Event"] = false,
+		["Use Click M1 Skull Guitar For Sea Event"] = false,
+		["Auto Change Dragonstorm When Kill Boat"] = false,
+		["Auto Change Dragonstorm With Skull Guitar"] = false,
+		["Auto Dodge Skill Seabeast"] = false,
+		["Auto Dodge Skill Terrorshark"] = false,
+	},
+
+	-- ========== LEVIATHAN ==========
+	Leviathan = {
+		["Auto Find Leviathan"] = false,
+		["Multi Find Leviathan"] = false,
+		["Auto Start Leviathan"] = false,
+		["Auto Attack Leviathan"] = false,
+		["Attack Multi Segments Leviathan"] = false,
+		["Value Damage Multi Segments"] = 30000,
+		["Auto Fire Shoot Heart Leviathan"] = false,
+		["Use DragonStorm Leviathan"] = false,
+		["Use Click M1 Fruit Leviathan"] = false,
+		["Use Click M1 Skull Guitar Leviathan"] = false,
+		["Auto Deliver Leviathan Heart"] = false,
+		["Leviathan Heart Destination"] = "Tiki",
+		["Auto Find Leviathan Gate"] = false,
+		["Auto Open Leviathan Gate"] = false,
+		["Levi Find Direction"] = "Left",
+	},
+
+	-- ========== MIRAGE ==========
+	Mirage = {
+		["Auto Find Mirage"] = false,
+	},
+
+	-- ========== KITSUNE ISLAND ==========
+	Kitsune = {
+		["Auto Spawn Kitsune Island"] = false,
+		["Teleport To Kitsune Island"] = false,
+		["Hop Server Kitsune Island"] = false,
+		["Auto Find Kitsune Island"] = false,
+		["Auto Kitsune Statue"] = false,
+	},
+
+	-- ========== PREHISTORIC ISLAND ==========
+	Prehistoric = {
+		["Auto Find Prehistoric Island"] = false,
+		["Auto Event Prehistoric Island"] = false,
+		["Fully Event Prehistoric Island"] = false,
+		["Destroy Rocks"] = false,
+		["Auto Crafting Volcanic Magnet"] = false,
+		["Ignore Craft Volcanic Magnet"] = false,
+		["Ignore Craft Volcanic Magnet Draco"] = false,
+	},
+
+	-- ========== FISHING ==========
+	Fishing = {
+		["Auto Fishing"] = false,
+		["Auto Sell Fishing"] = false,
+		["Auto Accept Quest Fishing"] = false,
+		["Auto Tween To Event Fishing Spot"] = false,
+		["Auto Craft Rod"] = false,
+		["Select Fishing Rod to Craft"] = "Gold Rod",
+		["No Fishing Animations"] = false,
+		["Change Size Reel"] = false,
+		["Auto Buy Bait"] = false,
+		["Auto Complete Angler Quest"] = false,
+		["Auto Fish Slap Minigame"] = false,
+		["Auto Use Rod Skill"] = false,
+	},
+
+	-- ========== CHEST ==========
+	Chest = {
+		["Auto Chest"] = false,
+		["Auto Open Chest"] = false,
+		["Auto Chest Hop"] = false,
+		["Value Collect Chest to Hop"] = 20,
+		["Collect Chest When Server Spawn God's Chalice or Fist of Darkness"] = false,
+		["Find Chest Farm Darkbeard"] = false,
+	},
+
+	-- ========== ITEMS / TRADE ==========
+	Items = {
+		["Auto Trade Bone"] = false,
+		["Auto Trade Azure Ember"] = false,
+		["Values Azure Ember"] = 10,
+		["Auto Collect Soul Ember"] = false,
+		["Auto Craft Item Shark Anchor"] = false,
+		["Auto Collect Azure Ember"] = false,
+		["Auto Craft Potions"] = false,
+		["Auto Craft Rings"] = false,
+		["Auto Random Bone"] = false,
+		["Auto Random Rings"] = false,
+		["Auto Trade Spy"] = false,
+		["Auto Use Potions"] = false,
+	},
+
+
+	-- ========== HOP SERVER ==========
+	Hop = {
+		["Time Hop Server"] = 10,
+		["Hop Server Region"] = "Any",
+		["Random Hop No Web"] = false,
+		["Hop Sever Raid"] = false,
+		["Hop Server Elite Hunter"] = false,
+		["Hop Server Find Boss"] = false,
+		["Hop Server Get Ghoul"] = false,
+		["Hop Server [Trial Or Pull Lever]"] = false,
+		["Hop Server [ Haki color or Legendary Sword]"] = false,
+		["Hop Find Katakuri"] = false,
+		["Hop Find Darkbeard"] = false,
+		["Hop Find Dough King"] = false,
+		["Hop Find Berry"] = false,
+		["Hop Find Less Eyes for Tyrant"] = false,
+		["Hop Farm Elite Indra"] = false,
+		["Hop Farm Soul Reaper"] = false,
+		["Hop Find Fruit"] = false,
+		["Job Id"] = "",
+	},
+
+	-- ========== ESP ==========
+	ESP = {
+		["ESP Fruit"] = true,
+		["ESP Island"] = false,
+		["ESP Berry"] = false,
+		["ESP Cursed Seed"] = false,
+		["ESP Gear"] = false,
+	},
+
+	-- ========== WEBHOOK ==========
+	Webhook = {
+		["Ping Discord"] = true,
+		["Webhook Find Leviathan"] = false,
+		["Webhook Find Mirage"] = false,
+		["Webhook Find Prehistoric Island"] = false,
+		["Webhook Fishing Catch"] = false,
+		["Webhook Store Fruit"] = false,
+		["Webhook Destroy IDK"] = false,
+		["Webhook Find Fruit"] = false,
+		["Webhook Random Fruit"] = false,
+		["Fruit Webhook URL"] = "",
+	},
+
+	-- ========== MISC ==========
+	Misc = {
+		["Auto Slap Battle"] = false,
+		["Auto Destroy IDK"] = false,
+		["Auto Buy Spy"] = false,
+		["Use Cannon to Break Vases"] = true,
+		["No Frog"] = true,
+		["Auto Ignite Hydra Torches"] = false,
+		["Auto Relic Event"] = false,
+		["Auto Select Buff"] = false,
+		["Instant Kill Relic Golem"] = false,
+	},
+}
+
+-- ========== LOAD SAVED CONFIG ==========
+if type(readfile) == "function"
+    and type(json) == "table"
+    and type(json.decode) == "function"
+then
+    pcall(function()
+        local saved = readfile("Halloween_Hub_Config.json")
+
+        if not saved or saved == "" then
+            return
+        end
+
+        local decoded = json.decode(saved)
+
+        if type(decoded) ~= "table" then
+            return
+        end
+
+        if decoded.General and not decoded.Setting then
+            decoded.Setting = decoded.General -- tương thích file config cũ
+        end
+
+        for sectionName, sectionData in pairs(decoded) do
+            if type(sectionData) == "table"
+                and type(ENV.Halloween[sectionName]) == "table"
+            then
+                for key, value in pairs(sectionData) do
+                    if ENV.Halloween[sectionName][key] ~= nil then
+                        ENV.Halloween[sectionName][key] = value
+                    end
+                end
+            end
+        end
+    end)
+end
+
+
+-- ========== LOADING SCREEN ==========
+local loadingDone = false
+local loaderGui -- giữ tham chiếu để luôn dọn được màn loading, kể cả khi lỗi
+task.spawn(function()
+	local okLoad, errLoad = pcall(function()
+	local TweenService = game:GetService("TweenService")
+	local Players = game:GetService("Players")
+	local player = Players.LocalPlayer
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "HalloweenLoader"
+	gui.DisplayOrder = 10
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.Parent = player:WaitForChild("PlayerGui")
+	loaderGui = gui
+
+	local ORANGE = Color3.fromRGB(255, 140, 20)
+	local function round(obj, r) local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0, r) c.Parent = obj end
+	local function stroke(obj, col, t) local s = Instance.new("UIStroke") s.Color = col s.Thickness = t s.Parent = obj end
+	local function label(parent, text, size, pos, sz, col, bold)
+		local l = Instance.new("TextLabel")
+		l.BackgroundTransparency = 1
+		l.Text = text
+		l.TextSize = size
+		l.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+		l.TextColor3 = col or Color3.new(1, 1, 1)
+		l.TextXAlignment = Enum.TextXAlignment.Left
+		l.Position = pos
+		l.Size = sz
+		l.Parent = parent
+		return l
+	end
+
+	local main = Instance.new("Frame")
+	main.AnchorPoint = Vector2.new(0.5, 0.5)
+	main.Position = UDim2.fromScale(0.5, 0.5)
+	main.Size = UDim2.fromOffset(520, 340)
+	main.BackgroundColor3 = Color3.fromRGB(8, 8, 12)
+	main.Parent = gui
+	round(main, 24)
+	stroke(main, Color3.fromRGB(255, 110, 20), 2.5)
+
+	local icon = Instance.new("ImageLabel")
+	icon.Name = "HubLogo"
+	icon.Position = UDim2.fromOffset(24, 22)
+	icon.Size = UDim2.fromOffset(52, 52)
+	icon.BackgroundColor3 = ORANGE
+	icon.Image = "rbxassetid://105974078675706"
+	icon.ScaleType = Enum.ScaleType.Fit
+	icon.Parent = main
+	round(icon, 12)
+	stroke(icon, Color3.fromRGB(255, 190, 50), 1.5)
+
+	label(main, "Halloween Scripts", 24, UDim2.fromOffset(90, 22), UDim2.fromOffset(240, 30), nil, true)
+	label(main, "LOADING  /  V1.0", 13, UDim2.fromOffset(90, 54), UDim2.fromOffset(240, 20), Color3.fromRGB(160, 165, 180), true)
+
+	local close = Instance.new("TextButton")
+	close.Position = UDim2.new(1, -64, 0, 28)
+	close.Size = UDim2.fromOffset(40, 40)
+	close.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+	close.Text = "X"
+	close.TextColor3 = Color3.new(1, 1, 1)
+	close.Font = Enum.Font.GothamBold
+	close.TextSize = 16
+	close.Parent = main
+	round(close, 20)
+	close.MouseButton1Click:Connect(function() gui:Destroy() end)
+
+	local badge = Instance.new("Frame")
+	badge.Position = UDim2.new(1, -196, 0, 30)
+	badge.Size = UDim2.fromOffset(120, 36)
+	badge.BackgroundColor3 = Color3.fromRGB(10, 38, 34)
+	badge.Parent = main
+	round(badge, 18)
+	stroke(badge, Color3.fromRGB(30, 110, 90), 1.5)
+	local badgeText = label(badge, "READY", 13, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), Color3.fromRGB(60, 220, 150), true)
+	badgeText.TextXAlignment = Enum.TextXAlignment.Center
+
+	local status = label(main, "Starting...", 17, UDim2.fromOffset(24, 100), UDim2.fromOffset(300, 24), nil, true)
+	local percent = label(main, "0%", 17, UDim2.new(1, -84, 0, 100), UDim2.fromOffset(60, 24), Color3.fromRGB(255, 190, 60), true)
+	percent.TextXAlignment = Enum.TextXAlignment.Right
+
+	local barBg = Instance.new("Frame")
+	barBg.Position = UDim2.fromOffset(24, 134)
+	barBg.Size = UDim2.new(1, -48, 0, 14)
+	barBg.BackgroundColor3 = Color3.fromRGB(30, 30, 34)
+	barBg.Parent = main
+	round(barBg, 4)
+	local fill = Instance.new("Frame")
+	fill.Size = UDim2.fromScale(0, 1)
+	fill.BackgroundColor3 = ORANGE
+	fill.Parent = barBg
+	round(fill, 4)
+	local grad = Instance.new("UIGradient")
+	grad.Color = ColorSequence.new(Color3.fromRGB(255, 110, 20), Color3.fromRGB(255, 200, 50))
+	grad.Parent = fill
+
+	local logBox = Instance.new("Frame")
+	logBox.Position = UDim2.fromOffset(24, 160)
+	logBox.Size = UDim2.new(1, -48, 0, 130)
+	logBox.BackgroundColor3 = Color3.fromRGB(10, 10, 16)
+	logBox.Parent = main
+	round(logBox, 14)
+	stroke(logBox, Color3.fromRGB(40, 40, 50), 1)
+	label(logBox, "LIVE ACTIVITY", 11, UDim2.fromOffset(16, 10), UDim2.fromOffset(200, 16), Color3.fromRGB(160, 165, 180), true)
+
+	local list = Instance.new("Frame")
+	list.BackgroundTransparency = 1
+	list.Position = UDim2.fromOffset(16, 34)
+	list.Size = UDim2.new(1, -110, 1, -44)
+	list.Parent = logBox
+
+	local cornerIcon = Instance.new("Frame")
+	cornerIcon.Position = UDim2.new(1, -76, 1, -76)
+	cornerIcon.Size = UDim2.fromOffset(60, 60)
+	cornerIcon.BackgroundColor3 = Color3.fromRGB(14, 18, 36)
+	cornerIcon.Parent = logBox
+	round(cornerIcon, 14)
+	stroke(cornerIcon, ORANGE, 2)
+	local cornerText = label(cornerIcon, "🎃", 30, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), Color3.new(1, 1, 1), true)
+	cornerText.TextXAlignment = Enum.TextXAlignment.Center
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 4)
+	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+	layout.Parent = list
+
+	local function addLog(text)
+		local row = Instance.new("Frame")
+		row.BackgroundTransparency = 1
+		row.Size = UDim2.new(1, 0, 0, 18)
+		row.Parent = list
+		local dot = Instance.new("Frame")
+		dot.Position = UDim2.fromOffset(0, 5)
+		dot.Size = UDim2.fromOffset(8, 8)
+		dot.BackgroundColor3 = Color3.fromRGB(255, 190, 60)
+		dot.Parent = row
+		round(dot, 4)
+		label(row, text, 13, UDim2.fromOffset(18, 0), UDim2.new(1, -18, 1, 0), Color3.fromRGB(220, 225, 235))
+	end
+
+	label(main, "Ready to run", 13, UDim2.fromOffset(48, 302), UDim2.fromOffset(300, 22), Color3.fromRGB(160, 165, 180))
+	local footDot = Instance.new("Frame")
+	footDot.Position = UDim2.fromOffset(26, 309)
+	footDot.Size = UDim2.fromOffset(10, 10)
+	footDot.BackgroundColor3 = Color3.fromRGB(60, 220, 150)
+	footDot.Parent = main
+	round(footDot, 5)
+
+	local steps = {
+		{ 15, "Halloween starting..." },
+		{ 45, "Loading config..." },
+		{ 75, "Loading features..." },
+		{ 100, "Done" },
+	}
+	for _, step in ipairs(steps) do
+		status.Text = step[2]
+		addLog(step[2])
+		TweenService:Create(fill, TweenInfo.new(0.6), { Size = UDim2.fromScale(step[1] / 100, 1) }):Play()
+		percent.Text = step[1] .. "%"
+		task.wait(0.8)
+	end
+	task.wait(0.4)
+	gui:Destroy()
+	end)
+	if not okLoad then warn("[Halloween] Loading error: " .. tostring(errLoad)) end
+	if loaderGui then pcall(function() loaderGui:Destroy() end) end -- không để loading che menu
+	loadingDone = true -- báo hiệu loading xong
+end)
+
+-- Chờ loading chạy xong rồi mới dựng và hiện menu
+do
+	local waited = 0
+	repeat task.wait(0.05); waited = waited + 0.05 until loadingDone or waited > 15 -- chống kẹt
+end
+if loaderGui then pcall(function() loaderGui:Destroy() end) end
+
+-- ========== HALLOWEEN MENU ==========
+-- Halloween_Menu.lua
+-- Giao diện menu Halloween (chỉ là UI). Các công tắc ghi giá trị vào getgenv().Halloween.
+-- Chạy sau file Halloween.lua.
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local cfg = ENV.Halloween or {}
+cfg.Setting = cfg.Setting or {}
+cfg.Customize = cfg.Customize or {
+	["Menu Position"] = "Center", ["Menu Offset X"] = 0, ["Menu Offset Y"] = 0, ["Menu Scale"] = 100,
+	["Logo Position"] = "Left", ["Logo Size"] = 44, ["Logo Draggable"] = true, ["Logo Spin"] = true, ["Logo Glow"] = true,
+}
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local C = {
+	bg = Color3.fromRGB(14, 9, 8),
+	panel = Color3.fromRGB(26, 15, 10),
+	card = Color3.fromRGB(34, 20, 12),
+	orange = Color3.fromRGB(255, 140, 20),
+	border = Color3.fromRGB(255, 94, 10), -- màu viền chung (cam đỏ như ảnh)
+	border2 = Color3.fromRGB(255, 130, 30),
+	yellow = Color3.fromRGB(255, 200, 50),
+	text = Color3.fromRGB(245, 235, 225),
+	sub = Color3.fromRGB(170, 150, 135),
+	off = Color3.fromRGB(80, 68, 64),
+}
+
+local function new(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do o[k] = v end
+	o.Parent = parent
+	return o
+end
+local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r) }, o) end
+local function stroke(o, col, t) return new("UIStroke", { Color = col, Thickness = t }, o) end
+local function fireStroke(o, t)
+	return stroke(o, C.border, t)
+end
+local function label(parent, text, size, pos, sz, col, bold)
+	return new("TextLabel", {
+		BackgroundTransparency = 1, Text = text, TextSize = size,
+		Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham,
+		TextColor3 = col or C.text, TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd, Position = pos, Size = sz,
+	}, parent)
+end
+
+-- Dọn menu cũ (nếu chạy lại script) để không bị trùng GUI / phím tắt
+if type(ENV.HalloweenMenuCleanup) == "function" then pcall(ENV.HalloweenMenuCleanup) end
+local old = playerGui:FindFirstChild("HalloweenMenu")
+if old then old:Destroy() end
+
+local connections = {}
+local function track(conn) connections[#connections + 1] = conn; return conn end
+
+local gui = new("ScreenGui", { Name = "HalloweenMenu", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 1 }, playerGui)
+
+-- ===== Khung chính =====
+local main = new("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(700, 500), BackgroundColor3 = C.bg,
+}, gui)
+corner(main, 16)
+local menuScale = new("UIScale", { Scale = 1 }, main)
+local userScale = 1
+local function fitMenuToScreen()
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+    local viewport = camera.ViewportSize
+    menuScale.Scale = math.clamp(math.min((viewport.X - 16) / 700, (viewport.Y - 16) / 500), 0.45, 1) * userScale
+end
+fitMenuToScreen()
+if workspace.CurrentCamera then
+    track(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitMenuToScreen))
+end
+fireStroke(main, 3)
+-- Viền thứ 2 (vòng ngoài mảnh) tạo hiệu ứng viền đôi giống ảnh
+do
+	local ring = new("Frame", {
+		Name = "OuterRing", BackgroundTransparency = 1, ZIndex = 0,
+		Position = UDim2.fromOffset(-7, -7), Size = UDim2.new(1, 14, 1, 14),
+	}, main)
+	corner(ring, 22)
+	stroke(ring, C.border2, 1.5)
+end
+new("UIGradient", {
+	Color = ColorSequence.new(Color3.fromRGB(34, 12, 6), Color3.fromRGB(10, 6, 6)), Rotation = 90,
+}, main)
+local function pumpkin(pos, anchor)
+	local l = new("TextLabel", {
+		BackgroundTransparency = 1, Text = "🎃", TextSize = 46, ZIndex = 20,
+		AnchorPoint = anchor, Position = pos, Size = UDim2.fromOffset(52, 52),
+	}, main)
+	return l
+end
+pumpkin(UDim2.new(0, 6, 0, 8), Vector2.new(0.5, 0.5))
+pumpkin(UDim2.new(1, -6, 1, -8), Vector2.new(0.5, 0.5))
+-- Bí ngô trang trí thêm ở viền trên/dưới menu
+local function pumpkinDecoration(text, pos, size, rotation)
+	local p = new("TextLabel", {
+		BackgroundTransparency = 1, Text = text, TextSize = size,
+		Rotation = rotation or 0, ZIndex = 5,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = pos,
+		Size = UDim2.fromOffset(size + 12, size + 12),
+	}, main)
+	return p
+end
+pumpkinDecoration("🎃", UDim2.new(0, 178, 0, 6), 28, -12)
+pumpkinDecoration("🦇", UDim2.new(0.5, 0, 0, 5), 24, 0)
+pumpkinDecoration("🎃", UDim2.new(1, -178, 1, -5), 30, 12)
+pumpkinDecoration("🕸️", UDim2.new(0, 8, 1, -58), 26, 0)
+
+-- ===== Sidebar =====
+local side, content, pageHolder -- dùng chung với phần thu gọn bên dưới
+side = new("Frame", {
+	Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(174, 480), BackgroundColor3 = C.panel,
+}, main)
+corner(side, 12)
+fireStroke(side, 2)
+
+label(side, "🎃 Halloween", 20, UDim2.fromOffset(12, 8), UDim2.new(1, -24, 0, 26), C.orange, true)
+label(side, "Blox Fruits  v1.0", 12, UDim2.fromOffset(14, 34), UDim2.new(1, -24, 0, 16), C.sub)
+
+local tabList = new("ScrollingFrame", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(8, 62), Size = UDim2.new(1, -16, 1, -134),
+	ScrollBarThickness = 3, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, BorderSizePixel = 0,
+}, side)
+new("UIListLayout", { Padding = UDim.new(0, 4) }, tabList)
+
+-- ===== Hồ sơ người chơi (dưới sidebar) =====
+do
+	local prof = new("Frame", {
+		Position = UDim2.new(0, 8, 1, -58), Size = UDim2.new(1, -16, 0, 50), BackgroundColor3 = C.bg,
+	}, side)
+	corner(prof, 10)
+	fireStroke(prof, 1.5)
+	local av = new("ImageLabel", {
+		Position = UDim2.fromOffset(8, 7), Size = UDim2.fromOffset(36, 36), BackgroundColor3 = C.card,
+	}, prof)
+	corner(av, 18)
+	task.spawn(function()
+		local ok, img = pcall(Players.GetUserThumbnailAsync, Players, player.UserId,
+			Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+		if ok then av.Image = img end
+	end)
+	label(prof, player.DisplayName, 13, UDim2.fromOffset(52, 8), UDim2.new(1, -58, 0, 18), C.text, true)
+	label(prof, "Blox Fruits", 11, UDim2.fromOffset(52, 27), UDim2.new(1, -58, 0, 14), C.sub)
+end
+
+-- ===== Nội dung =====
+content = new("Frame", {
+	Position = UDim2.fromOffset(192, 10), Size = UDim2.fromOffset(498, 480), BackgroundTransparency = 1,
+}, main)
+
+local header = new("Frame", { Size = UDim2.new(1, 0, 0, 44), BackgroundColor3 = C.panel }, content)
+corner(header, 12)
+fireStroke(header, 2)
+local title = label(header, "Setting", 17, UDim2.fromOffset(14, 0), UDim2.new(0, 150, 1, 0), C.text, true)
+local headerLogo = new("ImageLabel", {
+	Name = "HubLogo", BackgroundTransparency = 1,
+	Position = UDim2.fromOffset(10, 11), Size = UDim2.fromOffset(22, 22),
+	Image = "rbxassetid://105974078675706", ScaleType = Enum.ScaleType.Fit,
+}, header)
+title.Position = UDim2.fromOffset(38, 0)
+title.Size = UDim2.new(0, 125, 1, 0)
+
+local search = new("TextBox", {
+	Position = UDim2.new(1, -250, 0.5, -15), Size = UDim2.fromOffset(150, 30), BackgroundColor3 = C.bg,
+	PlaceholderText = "Search", PlaceholderColor3 = C.sub, Text = "", TextColor3 = C.text,
+	Font = Enum.Font.Gotham, TextSize = 13, ClearTextOnFocus = false,
+}, header)
+corner(search, 8)
+stroke(search, C.border, 1)
+
+local function headerButton(text, x)
+	local b = new("TextButton", {
+		Position = UDim2.new(1, x, 0.5, -15), Size = UDim2.fromOffset(34, 30), BackgroundColor3 = C.bg,
+		Text = text, TextColor3 = C.orange, Font = Enum.Font.GothamBold, TextSize = 16,
+	}, header)
+	corner(b, 8)
+	stroke(b, C.border, 1)
+	return b
+end
+local minBtn = headerButton("-", -84)
+local closeBtn = headerButton("X", -44)
+local toggleButton
+local collapsed = false
+
+-- Nút "-": thu gọn menu (chỉ còn thanh tiêu đề), khi thu gọn nút đổi thành "+" để mở lại.
+local function setCollapsed(v)
+	collapsed = v
+	minBtn.Text = v and "+" or "-"
+	side.Visible = not v
+	pageHolder.Visible = not v
+	for _, c in ipairs(main:GetChildren()) do
+		if c:IsA("TextLabel") then c.Visible = not v end -- bí ngô/dơi trang trí
+	end
+	main.Size = v and UDim2.fromOffset(700, 64) or UDim2.fromOffset(700, 500)
+	content.Position = v and UDim2.fromOffset(101, 10) or UDim2.fromOffset(192, 10)
+end
+minBtn.MouseButton1Click:Connect(function() setCollapsed(not collapsed) end)
+
+-- Nút "X": xóa hoàn toàn menu (hủy GUI và ngắt mọi kết nối).
+local restoreNotifications
+local function destroyMenu()
+	if restoreNotifications then pcall(restoreNotifications) end
+	for _, c in ipairs(connections) do pcall(function() c:Disconnect() end) end
+	table.clear(connections)
+	ENV.HalloweenMenuCleanup = nil
+	gui:Destroy()
+end
+ENV.HalloweenMenuCleanup = destroyMenu
+local showDeleteConfirm -- gán sau khi có hàm ngôn ngữ
+closeBtn.MouseButton1Click:Connect(function()
+	if showDeleteConfirm then showDeleteConfirm() end -- không tự đóng, phải xác nhận
+end)
+
+-- Nút logo nổi: luôn hiện, bấm để đóng/mở menu (không cần bấm X). Dùng được cả chuột và cảm ứng.
+local LOGO_ORANGE = Color3.fromRGB(255, 120, 10)
+local logoGlow = new("Frame", {
+	Name = "HalloweenLogoGlow", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = LOGO_ORANGE,
+	BackgroundTransparency = 0.65, ZIndex = 49, Active = false,
+}, gui)
+new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, logoGlow)
+toggleButton = new("ImageButton", {
+	Name = "HalloweenToggleButton", AnchorPoint = Vector2.new(0.5, 0.5),
+	Size = UDim2.fromOffset(44, 44), Position = UDim2.new(0, 34, 0.5, 0),
+	BackgroundColor3 = LOGO_ORANGE,
+	Image = "rbxassetid://105974078675706", ScaleType = Enum.ScaleType.Fit,
+	AutoButtonColor = true, ZIndex = 50,
+}, gui)
+new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, toggleButton)
+stroke(toggleButton, Color3.fromRGB(255, 200, 70), 3)
+
+-- Bấm logo = ẩn/hiện menu; kéo logo = di chuyển (nếu bật Logo Draggable)
+-- Nhấn giữ logo (~0.5s) = hiện danh sách các chức năng đang bật (code panel nằm ở cuối file)
+local wasDragged = false
+local holdTriggered = false
+local HOLD_TIME = 0.5
+local activePanel, showActivePanel, hideActivePanel -- gán ở phần "Danh sách chức năng đang bật"
+toggleButton.MouseButton1Click:Connect(function()
+	if holdTriggered then holdTriggered = false return end -- vừa giữ lâu để xem danh sách, không đóng/mở menu
+	if wasDragged then wasDragged = false return end
+	if activePanel and activePanel.Visible then hideActivePanel() return end -- bấm logo khi đang hiện danh sách = đóng danh sách
+	main.Visible = not main.Visible
+end)
+do
+	local dragging, moved, startMouse, startPos = false, false, nil, nil
+	local holding, pressId = false, 0
+	toggleButton.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			wasDragged = false
+			holdTriggered = false
+			moved = false
+			holding = true
+			pressId = pressId + 1
+			local myId = pressId
+			if cfg.Customize["Logo Draggable"] then
+				dragging, moved, startMouse, startPos = true, false, i.Position, toggleButton.Position
+			end
+			task.delay(HOLD_TIME, function()
+				if holding and pressId == myId and not moved and showActivePanel then
+					holdTriggered = true
+					showActivePanel()
+				end
+			end)
+		end
+	end)
+	track(UIS.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - startMouse
+			if d.Magnitude > 6 then moved = true end
+			if moved then
+				toggleButton.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+			end
+		end
+	end))
+	track(UIS.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			if dragging then wasDragged = moved end
+			dragging = false
+			holding = false
+		end
+	end))
+end
+
+-- Logo quay + phát sáng (nhịp thở)
+track(RunService.Heartbeat:Connect(function(dt)
+	if cfg.Customize["Logo Spin"] then
+		toggleButton.Rotation = (toggleButton.Rotation + dt * 90) % 360
+	elseif toggleButton.Rotation ~= 0 then
+		toggleButton.Rotation = 0
+	end
+	local glow = cfg.Customize["Logo Glow"]
+	logoGlow.Visible = glow and toggleButton.Visible
+	if glow then
+		local pulse = (math.sin(os.clock() * 3) + 1) / 2
+		local sz = toggleButton.Size.X.Offset + 10 + pulse * 10
+		logoGlow.Size = UDim2.fromOffset(sz, sz)
+		logoGlow.Position = toggleButton.Position
+		logoGlow.BackgroundTransparency = 0.8 - pulse * 0.25
+	end
+end))
+
+pageHolder = new("Frame", {
+	Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 1, -52), BackgroundTransparency = 1,
+}, content)
+
+-- ===== Kéo menu bằng header =====
+do
+	local dragging, startPos, startMouse
+	header.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging, startPos, startMouse = true, main.Position, i.Position
+		end
+	end)
+	track(UIS.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - startMouse
+			main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end))
+	track(UIS.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end))
+end
+
+-- ===== Ngôn ngữ =====
+local LANGS = { "Tiếng Việt", "English" }
+local LANG_SHORT = { ["Tiếng Việt"] = "VI", ["English"] = "EN" }
+local TAB_VI = {
+	Farm = "Cày", Mastery = "Thông thạo", ["Setting Farm"] = "Cài đặt cày", PvP = "PvP", Melee = "Võ",
+	Escape = "Né tránh", Skills = "Kỹ năng", Stats = "Chỉ số", Player = "Người chơi", Movement = "Di chuyển",
+	Quest = "Nhiệm vụ", World = "Thế giới", Boss = "Boss", Fruit = "Trái ác quỷ", Sword = "Kiếm",
+	Inventory = "Kho đồ", Haki = "Haki", Observation = "Quan sát", Race = "Chủng tộc", Draco = "Draco",
+	Raid = "Raid", Dungeon = "Hầm ngục", Boat = "Thuyền", SeaEvent = "Sự kiện biển", Leviathan = "Leviathan",
+	Mirage = "Đảo ảo ảnh", Kitsune = "Kitsune", Prehistoric = "Tiền sử", Fishing = "Câu cá", Chest = "Rương",
+	Items = "Vật phẩm", Hop = "Đổi server", ESP = "ESP", Webhook = "Webhook", Setting = "Cài đặt", Customize = "Tùy chỉnh", Misc = "Khác",
+}
+local function isVI() return cfg.Setting and cfg.Setting["Language"] ~= "English" end
+local function tabName(section)
+	if isVI() then return TAB_VI[section] or section end
+	return section
+end
+local applyLanguage -- gán sau khi tạo xong các tab
+local langRefreshers = {} -- hàm cập nhật chữ cho các control tự dựng khi đổi ngôn ngữ
+
+-- ===== Dòng điều khiển =====
+local Hooks = {} -- hàm áp dụng ngay khi đổi cài đặt (gán ở cuối file)
+local OPTIONS = {
+	["Menu Position"] = { "Center", "Top Left", "Top", "Top Right", "Bottom Left", "Bottom", "Bottom Right" },
+	["Logo Position"] = { "Left", "Right", "Top", "Bottom" },
+	["Select Weapon"] = { "Melee", "Blox Fruit", "Sword", "Gun" },
+}
+local function fireHook(key)
+	local h = Hooks[key]
+	if h then pcall(h) end
+end
+local function addRow(card, section, key, value, rows)
+	local row = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1 }, card)
+	label(row, key, 13, UDim2.fromOffset(0, 0), UDim2.new(1, -84, 1, 0))
+	rows[#rows + 1] = { frame = row, name = key:lower() }
+
+	if type(value) == "boolean" then
+		local sw = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(40, 20),
+			Text = "", AutoButtonColor = false, BackgroundColor3 = value and C.orange or C.off,
+		}, row)
+		corner(sw, 10)
+		local knob = new("Frame", {
+			Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.new(1, 1, 1),
+			Position = value and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3),
+		}, sw)
+		corner(knob, 7)
+		sw.MouseButton1Click:Connect(function()
+			local v = not cfg[section][key]
+			cfg[section][key] = v
+			fireHook(key)
+			local info = TweenInfo.new(0.15)
+			TweenService:Create(sw, info, { BackgroundColor3 = v and C.orange or C.off }):Play()
+			TweenService:Create(knob, info, { Position = v and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3) }):Play()
+		end)
+	elseif section == "Setting" and key == "Language" then
+		-- Chọn 1 trong 2 ngôn ngữ: VI / EN
+		local btns = {}
+		local function refresh()
+			for lang, b in pairs(btns) do
+				local on = cfg[section][key] == lang
+				b.BackgroundColor3 = on and C.orange or C.bg
+				b.TextColor3 = on and Color3.new(1, 1, 1) or C.sub
+			end
+		end
+		for i, lang in ipairs(LANGS) do
+			local b = new("TextButton", {
+				AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, i == 1 and -42 or 0, 0.5, 0),
+				Size = UDim2.fromOffset(38, 22), Text = LANG_SHORT[lang], Font = Enum.Font.GothamBold,
+				TextSize = 12, AutoButtonColor = false,
+			}, row)
+			corner(b, 6)
+			stroke(b, C.border, 1)
+			btns[lang] = b
+			b.MouseButton1Click:Connect(function()
+				cfg[section][key] = lang
+				refresh()
+				if applyLanguage then applyLanguage() end
+			end)
+		end
+		refresh()
+	elseif section == "Setting Farm" and key == "Select Weapon" then
+		-- Chọn loại vũ khí: 4 nút Võ | Kiếm | Súng | Trái (giá trị lưu vẫn là Melee / Sword / Gun / Blox Fruit)
+		row.Size = UDim2.new(1, 0, 0, 62)
+		local lbl = row:FindFirstChildOfClass("TextLabel")
+		if lbl then lbl.Size = UDim2.new(1, 0, 0, 26) end
+		local bar = new("Frame", { Position = UDim2.fromOffset(0, 28), Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1 }, row)
+		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, bar)
+		local WEAPONS = {
+			{ "Melee", "Võ", "Melee" }, { "Sword", "Kiếm", "Sword" },
+			{ "Gun", "Súng", "Gun" }, { "Blox Fruit", "Trái", "Fruit" },
+		}
+		local btns = {}
+		local function refresh()
+			for _, w in ipairs(WEAPONS) do
+				local b = btns[w[1]]
+				local on = cfg[section][key] == w[1]
+				b.Text = isVI() and w[2] or w[3]
+				b.BackgroundColor3 = on and C.orange or C.bg
+				b.TextColor3 = on and Color3.new(1, 1, 1) or C.sub
+			end
+		end
+		for i, w in ipairs(WEAPONS) do
+			local b = new("TextButton", {
+				LayoutOrder = i, Size = UDim2.new(0.25, -3, 1, 0), Font = Enum.Font.GothamBold,
+				TextSize = 13, AutoButtonColor = false, Text = "", BackgroundColor3 = C.bg,
+			}, bar)
+			corner(b, 6)
+			stroke(b, C.border, 1)
+			btns[w[1]] = b
+			b.MouseButton1Click:Connect(function()
+				cfg[section][key] = w[1]
+				refresh()
+				fireHook(key)
+			end)
+		end
+		refresh()
+		langRefreshers[#langRefreshers + 1] = refresh
+	elseif OPTIONS[key] and (section == "Customize" or key == "Select Weapon") then
+		-- Bấm để chuyển qua lại giữa các lựa chọn
+		local b = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(96, 22),
+			BackgroundColor3 = C.bg, Text = tostring(value), TextColor3 = C.yellow,
+			Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = true,
+		}, row)
+		corner(b, 6)
+		stroke(b, C.border, 1)
+		b.MouseButton1Click:Connect(function()
+			local list, cur, idx = OPTIONS[key], cfg[section][key], 1
+			for i, name in ipairs(list) do if name == cur then idx = i end end
+			local nxt = list[idx % #list + 1]
+			cfg[section][key] = nxt
+			b.Text = nxt
+			fireHook(key)
+		end)
+	else
+		local box = new("TextBox", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(76, 22),
+			BackgroundColor3 = C.bg, Text = tostring(value), TextColor3 = C.yellow,
+			Font = Enum.Font.Gotham, TextSize = 12, ClearTextOnFocus = false,
+		}, row)
+		corner(box, 6)
+		stroke(box, C.border, 1)
+		box.FocusLost:Connect(function()
+			local cur = cfg[section][key]
+			if type(cur) == "number" then
+				local n = tonumber(box.Text)
+				if n then cfg[section][key] = n; fireHook(key) else box.Text = tostring(cur) end
+			else
+				cfg[section][key] = box.Text
+			end
+		end)
+	end
+end
+
+local function makeColumn(parent, xScale, xOffset)
+	local col = new("ScrollingFrame", {
+		BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+		Position = UDim2.new(xScale, xOffset, 0, 0), Size = UDim2.new(0.5, -4, 1, 0),
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	}, parent)
+	new("UIListLayout", { Padding = UDim.new(0, 8) }, col)
+	return col
+end
+
+local cardTitles = {} -- để đổi ngôn ngữ cho tiêu đề card
+local function makeCard(col, titleText, section)
+	local card = new("Frame", {
+		Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C.card,
+	}, col)
+	corner(card, 12)
+	fireStroke(card, 2)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, card)
+	new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, card)
+	local t = label(card, "🎃 " .. titleText, 14, UDim2.new(), UDim2.new(1, 0, 0, 26), C.orange, true)
+	t.LayoutOrder = -1
+	local chev = new("TextButton", {
+		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(22, 22),
+		BackgroundColor3 = C.bg, Text = "v", TextColor3 = C.orange, Font = Enum.Font.GothamBold, TextSize = 12,
+	}, t)
+	corner(chev, 11)
+	stroke(chev, C.border, 1)
+	local open = true
+	chev.MouseButton1Click:Connect(function()
+		open = not open
+		chev.Text = open and "v" or ">"
+		for _, c in ipairs(card:GetChildren()) do
+			if c:IsA("Frame") then c.Visible = open end
+		end
+	end)
+	cardTitles[#cardTitles + 1] = { label = t, section = section or titleText }
+	return card
+end
+
+-- ===== Trang =====
+local pages, current = {}, nil
+
+-- Tab SeaEvent gom thêm các mục con, hiển thị theo đúng thứ tự này
+local GROUPS = {
+	SeaEvent = { "SeaEvent", "Mirage", "Kitsune", "Leviathan", "Boat" },
+	Farm = { "Farm", "Mastery" }, -- Thông thạo nằm ở cuối tab Farm
+	PvP = { "PvP", "Player" },    -- Người chơi nằm trong tab PvP
+	Setting = { "Setting", "Customize" }, -- Setting gồm thêm card Tùy chỉnh (menu/logo)
+}
+local MERGED = { Mastery = true, Player = true, Customize = true, Mirage = true, Kitsune = true, Leviathan = true, Boat = true } -- không hiện thành tab riêng
+
+local function sortedKeys(data)
+	local keys = {}
+	for k, v in pairs(data) do
+		local t = type(v)
+		if t == "boolean" or t == "number" or t == "string" then keys[#keys + 1] = k end
+	end
+	table.sort(keys)
+	return keys
+end
+
+local function buildPage(section)
+	local page = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false }, pageHolder)
+	local rows = {}
+	local colL, colR = makeColumn(page, 0, 0), makeColumn(page, 0.5, 4)
+	local groups = GROUPS[section]
+	if groups then
+		local used = { [colL] = 0, [colR] = 0 }
+		for _, g in ipairs(groups) do
+			local data = cfg[g]
+			if type(data) == "table" then
+				local keys = sortedKeys(data)
+				local col = used[colR] < used[colL] and colR or colL -- đặt vào cột đang ngắn hơn, giữ thứ tự
+				local card = makeCard(col, tabName(g), g)
+				for _, k in ipairs(keys) do addRow(card, g, k, data[k], rows) end
+				used[col] = used[col] + #keys + 2
+			end
+		end
+	else
+		local data = cfg[section]
+		local keys = sortedKeys(data)
+		local half = math.ceil(#keys / 2)
+		local cardL, cardR = makeCard(colL, tabName(section), section), makeCard(colR, tabName(section), section)
+		for i, k in ipairs(keys) do
+			addRow(i <= half and cardL or cardR, section, k, data[k], rows)
+		end
+	end
+	pages[section] = { frame = page, rows = rows }
+end
+
+-- ===== Tab Cửa hàng + Trạng thái & máy chủ (trang tự dựng, không phải công tắc) =====
+cfg.Shop = cfg.Shop or {}
+cfg.Status = cfg.Status or {}
+TAB_VI.Shop, TAB_VI.Status = "Cửa hàng", "Trạng thái và máy chủ"
+TAB_VI["Sea Travel"], TAB_VI.Weapons, TAB_VI["Skill Shop"] = "Di chuyển biển", "Vũ khí", "Cửa hàng kỹ năng"
+TAB_VI.Server, TAB_VI.Events, TAB_VI.Teleport = "Máy chủ", "Sự kiện / Boss", "Dịch chuyển"
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local function getRemote(name)
+	local folder = ReplicatedStorage:FindFirstChild("Remotes")
+	return folder and folder:FindFirstChild(name)
+end
+
+local eventDetectors = {} -- { vi, en, fn } dùng chung cho tab Trạng thái và thông báo sự kiện
+local customPages = {} -- [tên tab] = hàm dựng trang
+local localized = {}   -- nhãn đổi ngôn ngữ: { label, vi, en }
+
+do
+	local Lighting = game:GetService("Lighting")
+
+	local function bi(lbl, vi, en)
+		localized[#localized + 1] = { label = lbl, vi = vi, en = en or vi }
+		lbl.Text = isVI() and vi or (en or vi)
+	end
+	local function newPage(section)
+		local page = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false }, pageHolder)
+		local rows = {}
+		pages[section] = { frame = page, rows = rows }
+		return makeColumn(page, 0, 0), makeColumn(page, 0.5, 4), rows
+	end
+
+	-- ---------- CỬA HÀNG ----------
+	-- { nhãn VI, nhãn EN, động từ VI, động từ EN, { tham số gửi CommonF } }
+	-- LƯU Ý: tham số remote ghi theo trí nhớ, chưa kiểm chứng trong game. Sai thì chỉ không có gì xảy ra: sửa ngay ở bảng này.
+	local SHOP = {
+		{ "Teleport", "L", {
+			-- Về điểm hồi sinh (nhà): đặt máu về 0 để hồi sinh tại điểm hồi sinh hiện tại
+			{ "Về nhà (điểm hồi sinh)", "Go home (respawn point)", "Về", "Go", function()
+				local ch = player.Character
+				local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+				if hum then hum.Health = 0 return true end
+				return false
+			end },
+		} },
+		{ "Sea Travel", "L", {
+			{ "Đến Biển 1", "Go to Sea 1", "Đi", "Go", { "TravelMain" } },
+			{ "Đến Biển 2", "Go to Sea 2", "Đi", "Go", { "TravelDressrosa" } },
+			{ "Đến Biển 3", "Go to Sea 3", "Đi", "Go", { "TravelZou" } },
+		} },
+		{ "Weapons", "L", {
+			{ "Mua Dual Flintlock", "Buy Dual Flintlock", "Mua", "Buy", { "BuyItem", "Dual Flintlock" } },
+			{ "Mua Cannon", "Buy Cannon", "Mua", "Buy", { "BuyItem", "Cannon" } },
+		} },
+		{ "Race", "L", {
+			{ "Mua tộc Cyborg", "Buy Cyborg race", "Mua", "Buy", { "CyborgTrainer", "Buy" } },
+			{ "Mua tộc Ghoul", "Buy Ghoul race", "Mua", "Buy", { "Ectoplasm", "Change", 4 } },
+		} },
+		{ "Skill Shop", "L", {
+			{ "Nhảy trên không [10.000 Beli]", "Air Jump [10,000 Beli]", "Mua", "Buy", { "BuyHaki", "Geppo" } },
+			{ "Buso Haki [25.000 Beli]", "Buso Haki [25,000 Beli]", "Mua", "Buy", { "BuyHaki", "Buso" } },
+			{ "Soru [100.000 Beli]", "Soru [100,000 Beli]", "Mua", "Buy", { "BuyHaki", "Soru" } },
+			{ "Ken Haki [750.000 Beli]", "Ken Haki [750,000 Beli]", "Mua", "Buy", { "KenTalk", "Buy" } },
+		} },
+		{ "Melee", "R", {
+			{ "Black Leg", "Black Leg", "Mua", "Buy", { "BuyBlackLeg" } },
+			{ "Fishman Karate", "Fishman Karate", "Mua", "Buy", { "BuyFishmanKarate" } },
+			{ "Electro", "Electro", "Mua", "Buy", { "BuyElectro" } },
+			{ "Dragon Breath", "Dragon Breath", "Mua", "Buy", { "BlackbeardReward", "DragonClaw", "2" } },
+			{ "Superhuman", "Superhuman", "Mua", "Buy", { "BuySuperhuman" } },
+			{ "Death Step", "Death Step", "Mua", "Buy", { "BuyDeathStep" } },
+			{ "Sharkman Karate", "Sharkman Karate", "Mua", "Buy", { "BuySharkmanKarate" } },
+			{ "Electric Claw", "Electric Claw", "Mua", "Buy", { "BuyElectricClaw" } },
+			{ "Dragon Talon", "Dragon Talon", "Mua", "Buy", { "BuyDragonTalon" } },
+			{ "Godhuman", "Godhuman", "Mua", "Buy", { "BuyGodhuman" } },
+			{ "Sanguine Art", "Sanguine Art", "Mua", "Buy", { "BuySanguineArt" } },
+		} },
+	}
+
+	local function sendShop(args)
+		local r = getRemote("CommonF")
+		if not r then return false end
+		return (pcall(function() return r:InvokeServer(table.unpack(args)) end))
+	end
+
+	-- Bấm lần 1 hỏi "Chắc chứ?", bấm lần 2 trong 3 giây mới gửi lệnh (tránh bấm nhầm tốn Beli / chuyển biển)
+	local function addActionRow(card, rows, item)
+		local viName, enName, viVerb, enVerb, args = item[1], item[2], item[3], item[4], item[5]
+		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1 }, card)
+		local lbl = label(row, "", 13, UDim2.fromOffset(0, 0), UDim2.new(1, -96, 1, 0))
+		bi(lbl, viName, enName)
+		rows[#rows + 1] = { frame = row, name = (viName .. " " .. enName):lower() }
+		local btn = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(88, 24),
+			BackgroundColor3 = C.orange, TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold,
+			TextSize = 12, AutoButtonColor = true, Text = "",
+		}, row)
+		corner(btn, 6)
+		local state, token = "idle", 0
+		local function setIdle()
+			state = "idle"
+			btn.Text = isVI() and viVerb or enVerb
+			btn.BackgroundColor3 = C.orange
+		end
+		setIdle()
+		btn.MouseButton1Click:Connect(function()
+			if state == "idle" then
+				state = "confirm"; token = token + 1
+				local my = token
+				btn.Text = isVI() and "Chắc chứ?" or "Sure?"
+				btn.BackgroundColor3 = Color3.fromRGB(200, 50, 30)
+				task.delay(3, function() if token == my and state == "confirm" then setIdle() end end)
+			elseif state == "confirm" then
+				state = "busy"; token = token + 1
+				local my = token
+				btn.Text = "..."
+				task.spawn(function()
+					local ok
+					if type(args) == "function" then ok = select(2, pcall(args)) == true else ok = sendShop(args) end
+					btn.Text = ok and (isVI() and "Đã gửi ✓" or "Sent ✓") or (isVI() and "Lỗi" or "Error")
+					btn.BackgroundColor3 = ok and Color3.fromRGB(60, 150, 60) or C.off
+					task.wait(2)
+					if token == my then setIdle() end
+				end)
+			end
+		end)
+	end
+
+	customPages.Shop = function(section)
+		local colL, colR, rows = newPage(section)
+		for _, grp in ipairs(SHOP) do
+			local card = makeCard(grp[2] == "L" and colL or colR, tabName(grp[1]), grp[1])
+			for _, item in ipairs(grp[3]) do addActionRow(card, rows, item) end
+		end
+	end
+
+	-- ---------- TRẠNG THÁI VÀ MÁY CHỦ ----------
+	-- Tất cả đọc từ client, chỉ hiển thị. Tên object của game lấy theo trí nhớ nên có thể cần chỉnh.
+	local statusRows = {}
+	local GREEN = Color3.fromRGB(110, 225, 110)
+	local function presence(v)
+		return v and (isVI() and "Đã xuất hiện" or "Spawned") or (isVI() and "Chưa có" or "Not yet"), v
+	end
+	local function findIn(parent, needle)
+		if not parent then return nil end
+		for _, c in ipairs(parent:GetChildren()) do
+			if c.Name:lower():find(needle, 1, true) then return c end
+		end
+	end
+	local function mobPresent(names)
+		local en = workspace:FindFirstChild("Enemies")
+		for _, n in ipairs(names) do
+			if (en and en:FindFirstChild(n)) or ReplicatedStorage:FindFirstChild(n) then return true end
+		end
+		return false
+	end
+	local function hasItem(name)
+		local ch, bp = player.Character, player:FindFirstChildOfClass("Backpack")
+		return (ch and ch:FindFirstChild(name)) or (bp and bp:FindFirstChild(name)) or workspace:FindFirstChild(name)
+	end
+	local MOON = { -- id texture mặt trăng -> % (theo trí nhớ, id lạ sẽ hiện nguyên số)
+		["9709149431"] = "100%", ["9709149052"] = "75%", ["9709143733"] = "50%",
+		["9709150401"] = "25%", ["9709139597"] = "0%",
+	}
+	-- Sự kiện sẽ báo bằng thông báo khi xuất hiện (tên object theo trí nhớ, chưa kiểm chứng)
+	local function mapHas(needle) return findIn(workspace:FindFirstChild("Map"), needle) ~= nil end
+	eventDetectors[#eventDetectors + 1] = { "Leviathan xuất hiện!", "Leviathan has appeared!", function()
+		return findIn(workspace:FindFirstChild("SeaBeasts"), "leviathan") ~= nil
+	end, 3 }
+	eventDetectors[#eventDetectors + 1] = { "Núi lửa / Đảo Tiền Sử xuất hiện!", "Prehistoric Island (volcano) appeared!", function() return mapHas("prehistoric") end, 3 }
+	eventDetectors[#eventDetectors + 1] = { "Đảo Mirage xuất hiện!", "Mirage Island has appeared!", function() return mapHas("mystic") end, 3 }
+	eventDetectors[#eventDetectors + 1] = { "Frozen Dimension xuất hiện!", "Frozen Dimension has appeared!", function() return mapHas("frozen") end, 3 }
+	eventDetectors[#eventDetectors + 1] = { "Elite Hunter xuất hiện!", "Elite Hunter has appeared!", function() return mobPresent({ "Diablo", "Urban", "Deandre" }) end, 300, false }
+	eventDetectors[#eventDetectors + 1] = { "Tyrant of the Skies xuất hiện!", "Tyrant of the Skies has appeared!", function() return mobPresent({ "Tyrant of the Skies" }) end, 300, false }
+	eventDetectors[#eventDetectors + 1] = { "Cake Prince xuất hiện!", "Cake Prince has appeared!", function() return mobPresent({ "Cake Prince" }) end, 300, false }
+
+	eventDetectors[#eventDetectors + 1] = { "Fist of Darkness / God's Chalice xuất hiện!", "Fist of Darkness / God's Chalice appeared!", function()
+		return hasItem("Fist of Darkness") or hasItem("God's Chalice")
+	end, 3 } -- chỉ hiện thông báo 3 giây
+
+	local function hms(sec)
+		sec = math.max(0, math.floor(sec))
+		return string.format("%02d:%02d:%02d", sec // 3600, (sec // 60) % 60, sec % 60)
+	end
+
+	local function addStatusRow(card, rows, vi, en, fn)
+		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1 }, card)
+		local lbl = label(row, "", 13, UDim2.fromOffset(0, 0), UDim2.new(0.58, 0, 1, 0))
+		bi(lbl, vi, en)
+		local val = new("TextLabel", {
+			BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0),
+			Size = UDim2.new(0.42, 0, 1, 0), Font = Enum.Font.GothamBold, TextSize = 13, Text = "...",
+			TextColor3 = C.sub, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd,
+		}, row)
+		rows[#rows + 1] = { frame = row, name = (vi .. " " .. en):lower() }
+		statusRows[#statusRows + 1] = { label = val, fn = fn }
+	end
+
+	customPages.Status = function(section)
+		local colL, colR, rows = newPage(section)
+		local server = makeCard(colL, tabName("Server"), "Server")
+		addStatusRow(server, rows, "Thời gian", "Time", function() return os.date("%H:%M:%S"), false end)
+		addStatusRow(server, rows, "Thời gian máy chủ", "Server time", function() return hms(workspace.DistributedGameTime), false end)
+		addStatusRow(server, rows, "Trăng", "Moon", function()
+			local sky = Lighting:FindFirstChildOfClass("Sky")
+			local id = sky and tostring(sky.MoonTextureId):match("%d+")
+			if not id then return "?", false end
+			return "🌙 " .. (MOON[id] or ("id " .. id)), MOON[id] == "100%"
+		end)
+		addStatusRow(server, rows, "Fist of Darkness / God's Chalice", "Fist of Darkness / God's Chalice", function()
+			return presence(hasItem("Fist of Darkness") or hasItem("God's Chalice"))
+		end)
+
+		addStatusRow(server, rows, "Fist/Chalice dự tính (theo server)", "Fist/Chalice estimate (server)", function()
+			if hasItem("Fist of Darkness") or hasItem("God's Chalice") then return presence(true) end
+			local step = math.max(1, tonumber(cfg.Setting["Fist Timer Minutes"]) or 30) * 60
+			local left = step - (workspace.DistributedGameTime % step)
+			return string.format("~%02d:%02d", left // 60, left % 60), false
+		end)
+
+		local ev = makeCard(colR, tabName("Events"), "Events")
+		addStatusRow(ev, rows, "Elite Hunter", "Elite Hunter", function() return presence(mobPresent({ "Diablo", "Urban", "Deandre" })) end)
+		addStatusRow(ev, rows, "Mắt Tyrant", "Tyrant Eye", function() return presence(mobPresent({ "Tyrant of the Skies" })) end)
+		addStatusRow(ev, rows, "Cake Prince", "Cake Prince", function() return presence(mobPresent({ "Cake Prince" })) end)
+		addStatusRow(ev, rows, "Leviathan", "Leviathan", function()
+			return presence(findIn(workspace:FindFirstChild("SeaBeasts"), "leviathan") ~= nil)
+		end)
+		addStatusRow(ev, rows, "Đảo Mirage", "Mirage Island", function()
+			return presence(findIn(workspace:FindFirstChild("Map"), "mystic") ~= nil)
+		end)
+		addStatusRow(ev, rows, "Đảo Tiền Sử", "Prehistoric Island", function()
+			return presence(findIn(workspace:FindFirstChild("Map"), "prehistoric") ~= nil)
+		end)
+		addStatusRow(ev, rows, "Frozen Dimension", "Frozen Dimension", function()
+			return presence(findIn(workspace:FindFirstChild("Map"), "frozen") ~= nil)
+		end)
+	end
+
+	-- Cập nhật mỗi giây, chỉ khi đang mở đúng tab Trạng thái
+	task.spawn(function()
+		while gui.Parent do
+			if current == "Status" and main.Visible then
+				for _, r in ipairs(statusRows) do
+					local ok, text, active = pcall(r.fn)
+					if ok then
+						r.label.Text = tostring(text)
+						r.label.TextColor3 = active and GREEN or C.text
+					else
+						r.label.Text = "?"
+						r.label.TextColor3 = C.sub
+					end
+				end
+			end
+			task.wait(1)
+		end
+	end)
+end
+
+local tabButtons = {}
+local function selectTab(section)
+	if current then pages[current].frame.Visible = false; tabButtons[current].BackgroundColor3 = C.panel end
+	if not pages[section] then (customPages[section] or buildPage)(section) end
+	current = section
+	pages[section].frame.Visible = true
+	tabButtons[section].BackgroundColor3 = Color3.fromRGB(120, 60, 10)
+	title.Text = tabName(section)
+	search.Text = ""
+end
+
+search:GetPropertyChangedSignal("Text"):Connect(function()
+	if not current then return end
+	local q = search.Text:lower()
+	for _, r in ipairs(pages[current].rows) do
+		r.frame.Visible = q == "" or r.name:find(q, 1, true) ~= nil
+	end
+end)
+
+local order = {
+	"Shop", "Status", -- hai tab trên cùng
+	"Farm", "Mastery", "Setting Farm", "Melee", "Escape", "Skills",
+	"Stats", "Player", "Movement", "Quest", "World", "Boss", "Fruit", "Sword",
+	"Inventory", "Haki", "Observation", "Race", "Draco", "Raid", "Dungeon",
+	"SeaEvent", "Prehistoric", "Fishing", "Chest",
+	"Items", "Hop", "ESP", "PvP", "Webhook", "Setting", "Misc",
+}
+local icons = {
+	Shop = "🛒", Status = "📡",
+	Setting = "🌐", Farm = "🌾", Mastery = "⭐", ["Setting Farm"] = "⚙", PvP = "⚔", Player = "👤",
+	Movement = "📍", Quest = "📜", Boss = "💀", Fruit = "🍎", Sword = "🗡", Raid = "🔥",
+	Fishing = "🎣", Chest = "📦", Items = "🎒", Hop = "🔄", ESP = "👁", Webhook = "🔔", Misc = "🎃",
+	Escape = "🛡", Stats = "📊", Inventory = "🎒", Observation = "👁", Draco = "🐉",
+	SeaEvent = "🌊", Leviathan = "🐋", Mirage = "🌫", Kitsune = "🦊", Prehistoric = "🌋",
+}
+
+for _, section in ipairs(order) do
+	if type(cfg[section]) == "table" and not MERGED[section] then
+		local b = new("TextButton", {
+			Size = UDim2.new(1, -4, 0, 32), BackgroundColor3 = C.panel, AutoButtonColor = true,
+			Text = "  " .. (icons[section] or "🎃") .. "  " .. tabName(section), TextColor3 = C.text,
+			Font = Enum.Font.Gotham, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
+		}, tabList)
+		corner(b, 8)
+		tabButtons[section] = b
+		b.MouseButton1Click:Connect(function() selectTab(section) end)
+	end
+end
+
+applyLanguage = function()
+	for section, b in pairs(tabButtons) do
+		b.Text = "  " .. (icons[section] or "🎃") .. "  " .. tabName(section)
+	end
+	if current then title.Text = tabName(current) end
+	for _, ct in ipairs(cardTitles) do ct.label.Text = "🎃 " .. tabName(ct.section) end
+	for _, l in ipairs(localized) do l.label.Text = isVI() and l.vi or l.en end
+	for _, f in ipairs(langRefreshers) do pcall(f) end
+	search.PlaceholderText = isVI() and "Tìm kiếm" or "Search"
+end
+applyLanguage()
+selectTab("Farm")
+
+-- ===== Thông báo kiểu toast (góc dưới bên phải): logo Halloween + tiêu đề + nội dung + nút X =====
+-- Dùng: ENV.HalloweenNotify("Tiêu đề phụ", "Nội dung", 6)  (giây; 0 = không tự tắt)
+local notify
+do
+	local TOAST_MAX = 4
+	local vp = gui.AbsoluteSize
+	local W = math.clamp((vp.X > 0 and vp.X or 700) - 24, 240, 340)
+	local holder = new("Frame", {
+		Name = "HalloweenToasts", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12),
+		Size = UDim2.new(0, W, 1, -24), BackgroundTransparency = 1, Active = false, ZIndex = 200,
+	}, gui)
+	new("UIListLayout", {
+		Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder,
+		VerticalAlignment = Enum.VerticalAlignment.Bottom, HorizontalAlignment = Enum.HorizontalAlignment.Right,
+	}, holder)
+	local counter = 0
+
+	notify = function(subtitle, text, duration)
+		counter = counter + 1
+		-- giữ tối đa TOAST_MAX thông báo: bỏ cái cũ nhất
+		local existing = {}
+		for _, c in ipairs(holder:GetChildren()) do
+			if c:IsA("Frame") then existing[#existing + 1] = c end
+		end
+		table.sort(existing, function(a, b) return a.LayoutOrder < b.LayoutOrder end)
+		while #existing >= TOAST_MAX do existing[1]:Destroy(); table.remove(existing, 1) end
+
+		local wrap = new("Frame", {
+			LayoutOrder = counter, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1, ZIndex = 200,
+		}, holder)
+		local card = new("Frame", {
+			Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Position = UDim2.new(0, W + 20, 0, 0),
+			BackgroundColor3 = C.bg, BackgroundTransparency = 0.05, ZIndex = 201,
+		}, wrap)
+		corner(card, 12)
+		stroke(card, C.border, 2)
+		new("UIPadding", {
+			PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12),
+			PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 12),
+		}, card)
+		new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, card)
+
+		local head = new("Frame", { LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, ZIndex = 202 }, card)
+		local icon = new("ImageLabel", {
+			Size = UDim2.fromOffset(34, 34), BackgroundColor3 = LOGO_ORANGE, Image = "rbxassetid://105974078675706",
+			ScaleType = Enum.ScaleType.Fit, ZIndex = 203,
+		}, head)
+		corner(icon, 17)
+		new("TextLabel", {
+			BackgroundTransparency = 1, Position = UDim2.fromOffset(44, 0), Size = UDim2.new(1, -44 - 30, 1, 0),
+			Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = C.text, RichText = true,
+			TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 203,
+			Text = '<font color="#FF8C14">Halloween Hub</font> ' .. (subtitle or ""),
+		}, head)
+		local close = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(26, 26),
+			BackgroundTransparency = 1, Text = "✕", TextColor3 = C.text, Font = Enum.Font.GothamBold,
+			TextSize = 18, ZIndex = 204,
+		}, head)
+		new("TextLabel", {
+			LayoutOrder = 2, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			Font = Enum.Font.Gotham, TextSize = 14, TextColor3 = C.text, TextWrapped = true,
+			TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 202,
+			Text = text or "",
+		}, card)
+
+		TweenService:Create(card, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.new(0, 0, 0, 0) }):Play()
+		local dismissed = false
+		local function dismiss()
+			if dismissed then return end
+			dismissed = true
+			local tw = TweenService:Create(card, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Position = UDim2.new(0, W + 20, 0, 0) })
+			tw.Completed:Connect(function() if wrap.Parent then wrap:Destroy() end end)
+			tw:Play()
+		end
+		close.MouseButton1Click:Connect(dismiss)
+		local secs = duration == nil and 6 or duration
+		if secs > 0 then task.delay(secs, dismiss) end
+		return dismiss -- gọi để tắt thông báo bằng code
+	end
+end
+ENV.HalloweenNotify = function(...) pcall(notify, ...) end
+
+-- Thông báo khởi động (không có thanh loading)
+if isVI() then
+	notify("UI", "Menu đã sẵn sàng. Bấm nút logo ở cạnh trái màn hình để ẩn/hiện menu.", 8)
+	task.delay(0.4, function() notify("", "Chúc bạn chơi vui! 🎃", 6) end)
+else
+	notify("UI", "Menu is ready. Press the logo button on the left of the screen to show/hide the menu.", 8)
+	task.delay(0.4, function() notify("", "Have fun! 🎃", 6) end)
+end
+
+-- ===== Thông báo vật phẩm + sự kiện =====
+-- Vật phẩm mới vào túi đồ -> báo 6 giây. Sự kiện/đảo xuất hiện -> báo và giữ cho tới khi sự kiện biến mất thì tự tắt (tối đa 5 phút).
+do
+	local function on(key) return cfg.Setting[key] ~= false end
+
+	-- Vật phẩm: chỉ báo tên chưa từng thấy (cầm/cất vũ khí di chuyển giữa Character và Backpack sẽ không báo lại)
+	local known = {}
+	local function noteTool(t, announce)
+		if not t:IsA("Tool") or known[t.Name] then return end
+		known[t.Name] = true
+		if announce and on("Item Notifications") then
+			notify("", (isVI() and "Đã nhận vật phẩm: " or "Item obtained: ") .. t.Name, 6)
+		end
+	end
+	local function watchContainer(c)
+		for _, t in ipairs(c:GetChildren()) do noteTool(t, false) end
+		track(c.ChildAdded:Connect(function(t) noteTool(t, true) end))
+	end
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if bp then watchContainer(bp) end
+	if player.Character then watchContainer(player.Character) end
+	track(player.CharacterAdded:Connect(function(ch)
+		watchContainer(ch)
+		local newBp = player:WaitForChild("Backpack", 10)
+		if newBp then watchContainer(newBp) end
+	end))
+
+	-- Trái ác quỷ rơi ngoài map
+	track(workspace.ChildAdded:Connect(function(o)
+		if o:IsA("Tool") and o.Name:find("Fruit", 1, true) and on("Event Notifications") then
+			notify("", (isVI() and "Trái ác quỷ xuất hiện: " or "Fruit spawned: ") .. o.Name, 8)
+		end
+	end))
+
+	-- Sự kiện / đảo
+	local active = {} -- [i] = hàm tắt thông báo đang hiện
+	task.spawn(function()
+		task.wait(3) -- chờ game tải xong
+		while gui.Parent do
+			for i, ev in ipairs(eventDetectors) do
+				local ok, present = pcall(ev[3])
+				present = ok and present and true or false
+				if ev[5] == false then
+					-- boss trong server: không hiện thông báo, chỉ hiện trong menu (tab Trạng thái và máy chủ)
+				elseif present and not active[i] then
+					if on("Event Notifications") then
+						active[i] = notify("", isVI() and ev[1] or ev[2], ev[4] or 300)
+					else
+						active[i] = function() end -- tắt thông báo thì vẫn đánh dấu đã thấy
+					end
+				elseif not present and active[i] then
+					pcall(active[i])
+					active[i] = nil
+				end
+			end
+			task.wait(2)
+		end
+	end)
+end
+
+-- ===== Hộp thoại cảnh báo khi xóa menu =====
+local confirmOverlay
+showDeleteConfirm = function()
+	if confirmOverlay and confirmOverlay.Parent then return end
+	local vi = isVI()
+	confirmOverlay = new("Frame", {
+		Name = "DeleteConfirm", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, Active = true, ZIndex = 200,
+	}, gui)
+	local box = new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(340, 176), BackgroundColor3 = C.bg, ZIndex = 201,
+	}, confirmOverlay)
+	corner(box, 14)
+	fireStroke(box, 2.5)
+	new("UIScale", { Scale = math.clamp(menuScale.Scale + 0.1, 0.7, 1) }, box)
+	local function t(text, size, y, h, col, bold)
+		local l = label(box, text, size, UDim2.fromOffset(16, y), UDim2.new(1, -32, 0, h), col, bold)
+		l.ZIndex = 202; l.TextWrapped = true; l.TextTruncate = Enum.TextTruncate.None
+		l.TextYAlignment = Enum.TextYAlignment.Top
+		return l
+	end
+	t(vi and "⚠ Cảnh báo" or "⚠ Warning", 18, 12, 26, C.yellow, true)
+	t(vi and "Bạn có chắc muốn XÓA menu không? Menu sẽ bị xóa hẳn, muốn dùng lại phải chạy lại script."
+		or "Are you sure you want to DELETE the menu? It will be removed completely and you must re-run the script to use it again.",
+		13, 44, 66, C.text, false)
+	local function btn(text, x, bg, cb)
+		local b = new("TextButton", {
+			Position = UDim2.new(x, x == 0 and 16 or 8, 1, -46), Size = UDim2.new(0.5, -24, 0, 34),
+			BackgroundColor3 = bg, Text = text, TextColor3 = Color3.new(1, 1, 1),
+			Font = Enum.Font.GothamBold, TextSize = 14, ZIndex = 202,
+		}, box)
+		corner(b, 10)
+		stroke(b, C.border, 1)
+		b.MouseButton1Click:Connect(cb)
+		return b
+	end
+	btn(vi and "Hủy" or "Cancel", 0, C.panel, function() confirmOverlay:Destroy() end)
+	btn(vi and "Xóa menu" or "Delete", 0.5, Color3.fromRGB(170, 40, 20), function()
+		destroyMenu()
+	end)
+end
+
+-- ===== Phím tắt ẩn/hiện menu =====
+local keyName = (cfg.Setting and cfg.Setting["Menu Keybind"]) or "LeftControl"
+local ok, keyCode = pcall(function() return Enum.KeyCode[keyName] end)
+if not ok or not keyCode then keyCode = Enum.KeyCode.LeftControl end
+if keyCode then
+	track(UIS.InputBegan:Connect(function(input, processed)
+		if not processed and input.KeyCode == keyCode then
+			main.Visible = not main.Visible
+		end
+	end))
+end
+
+-- Các công tắc lưu trạng thái trong ENV.Halloween. Hiện chỉ gắn logic cho: tự bật Haki (Buso) và Haki Quan sát (Ken).
+
+-- ===== Tự động bật Haki Vũ trang + Haki Quan sát =====
+-- (ReplicatedStorage + getRemote được khai báo sớm hơn, ở phần tab Cửa hàng)
+local function aliveCharacter()
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if ch and hum and hum.Health > 0 and ch:FindFirstChild("HumanoidRootPart") then return ch end
+end
+
+local lastBuso = 0
+local kenChar = nil -- nhân vật đã được bật Ken (mỗi lần hồi sinh chỉ bật 1 lần, tránh bật/tắt liên tục)
+local function hakiStep()
+	local ch = aliveCharacter()
+	if not ch then return end
+	local now = os.clock()
+	local hakiCfg, obsCfg = cfg.Haki or {}, cfg.Observation or {}
+
+	-- Buso: chỉ gọi khi nhân vật chưa có "HasBuso" (remote này có thể đảo trạng thái nên phải kiểm tra trước)
+	if hakiCfg["Auto Turn On Buso"] and not ch:FindFirstChild("HasBuso") and now - lastBuso > 3 then
+		lastBuso = now
+		local r = getRemote("CommonF")
+		if r then pcall(function() r:InvokeServer("Buso") end) end
+	end
+
+	-- Quan sát (Ken): bật 1 lần cho mỗi nhân vật
+	if obsCfg["Auto Turn On Observation"] and kenChar ~= ch then
+		kenChar = ch
+		local r = getRemote("CommonE")
+		if r then pcall(function() r:FireServer("Ken", true) end) end
+	end
+end
+
+-- Tự cầm loại vũ khí đã chọn (Setting Farm > Select Weapon). Chỉ cầm đồ, không tự đánh.
+local function equipStep()
+	local sf = cfg["Setting Farm"] or {}
+	if not sf["Auto Equip Selected Weapon"] then return end
+	local ch = aliveCharacter()
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if not hum then return end
+	local want = sf["Select Weapon"]
+	for _, t in ipairs(ch:GetChildren()) do
+		if t:IsA("Tool") and t.ToolTip == want then return end -- đã cầm đúng loại
+	end
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if not bp then return end
+	for _, t in ipairs(bp:GetChildren()) do
+		if t:IsA("Tool") and t.ToolTip == want then
+			hum:EquipTool(t)
+			return
+		end
+	end
+end
+
+task.spawn(function()
+	while gui.Parent do
+		pcall(hakiStep)
+		pcall(equipStep)
+		task.wait(1)
+	end
+end)
+-- Tắt rồi bật lại công tắc Quan sát thì cho phép bật Ken lại
+Hooks["Auto Turn On Observation"] = function() kenChar = nil end
+
+-- ===== Người chơi: tốc độ chạy, nhảy cao, đi trên nước, xuyên tường, bay =====
+-- Chỉ chỉnh thuộc tính của nhân vật phía client, không gọi remote nào. Game có thể tự đặt lại giá trị.
+do
+	local FLY_SPEED = 90
+	local orig = { speed = nil, jump = nil, waterSize = nil, water = nil }
+	local noclipParts = {}
+	local flyVel
+	local function pcfg(k) return (cfg.Player or {})[k] end
+	local function numCfg(k, lo, hi, d)
+		local n = tonumber(pcfg(k)) or d
+		return math.clamp(n, lo, hi)
+	end
+
+	local function stopFly()
+		if flyVel then flyVel:Destroy(); flyVel = nil end
+	end
+	local function restoreNoclip()
+		for part in pairs(noclipParts) do
+			if part.Parent then part.CanCollide = true end
+		end
+		table.clear(noclipParts)
+	end
+
+	track(RunService.Heartbeat:Connect(function()
+		local ch = aliveCharacter()
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+
+		-- Tốc độ chạy
+		if hum then
+			if pcfg("Change WalkSpeed") then
+				orig.speed = orig.speed or hum.WalkSpeed
+				hum.WalkSpeed = numCfg("Input WalkSpeed", 0, 500, 16)
+			elseif orig.speed then
+				hum.WalkSpeed = orig.speed
+				orig.speed = nil
+			end
+			-- Nhảy cao
+			if pcfg("Change JumpPower") then
+				orig.jump = orig.jump or hum.JumpPower
+				hum.UseJumpPower = true
+				hum.JumpPower = numCfg("Input JumpPower", 0, 500, 50)
+			elseif orig.jump then
+				hum.JumpPower = orig.jump
+				orig.jump = nil
+			end
+		end
+
+		-- Đi trên mặt nước: làm dày mặt phẳng nước ở phía client để đứng lên được
+		local map = workspace:FindFirstChild("Map")
+		local water = map and map:FindFirstChild("WaterBase-Plane")
+		if water and water:IsA("BasePart") then
+			if pcfg("Walk On Water ") then
+				if not orig.waterSize then orig.water, orig.waterSize = water, water.Size end
+				water.Size = Vector3.new(1000, 112, 1000)
+			elseif orig.waterSize and orig.water == water then
+				water.Size = orig.waterSize
+				orig.waterSize = nil
+			end
+		end
+
+		-- Xuyên tường
+		if ch and pcfg("Noclip") then
+			for _, d in ipairs(ch:GetDescendants()) do
+				if d:IsA("BasePart") and d.CanCollide then
+					noclipParts[d] = true
+					d.CanCollide = false
+				end
+			end
+		elseif next(noclipParts) then
+			restoreNoclip()
+		end
+
+		-- Bay
+		if hum and hrp and pcfg("Fly") then
+			if not flyVel or flyVel.Parent ~= hrp then
+				stopFly()
+				flyVel = Instance.new("BodyVelocity")
+				flyVel.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+				flyVel.Velocity = Vector3.zero
+				flyVel.Parent = hrp
+			end
+			local cam = workspace.CurrentCamera
+			local move = hum.MoveDirection
+			local vel = Vector3.zero
+			if cam and move.Magnitude > 0 then
+				local look = cam.CFrame.LookVector
+				local flat = Vector3.new(look.X, 0, look.Z)
+				local fwd = flat.Magnitude > 0 and move:Dot(flat.Unit) or 0
+				vel = move * FLY_SPEED + Vector3.new(0, look.Y * fwd * FLY_SPEED, 0)
+			end
+			flyVel.Velocity = vel
+		else
+			stopFly()
+		end
+	end))
+end
+
+-- ===== Fix Lag / Boost Fps / Clear Map (xóa đá) =====
+-- Chỉ đổi thuộc tính hiển thị ở phía client và khôi phục lại khi tắt công tắc. Không xóa object thật.
+do
+	local Lighting = game:GetService("Lighting")
+
+	-- Tạo một "tính năng" có thể bật/tắt: duyệt các object, ghi nhớ giá trị gốc để khôi phục
+	local function feature(rootFn, applyOne, onStart, onStop)
+		local f, recs, conn = { on = false }, {}, nil
+		local function mark(inst, prop, value)
+			local ok, old = pcall(function() return inst[prop] end)
+			if not ok or old == value then return end
+			local rec = recs[inst]
+			if not rec then rec = {}; recs[inst] = rec end
+			if rec[prop] == nil then rec[prop] = old end
+			pcall(function() inst[prop] = value end)
+		end
+		function f.start()
+			if f.on then return end
+			f.on = true
+			if onStart then pcall(onStart, mark) end
+			local root = rootFn()
+			if not root then return end
+			task.spawn(function()
+				local n = 0
+				for _, d in ipairs(root:GetDescendants()) do
+					if not f.on then return end
+					pcall(applyOne, d, mark)
+					n = n + 1
+					if n % 400 == 0 then task.wait() end -- chia nhỏ để không đứng hình
+				end
+			end)
+			conn = root.DescendantAdded:Connect(function(d)
+				if f.on then pcall(applyOne, d, mark) end
+			end)
+		end
+		function f.stop()
+			if not f.on then return end
+			f.on = false
+			if conn then conn:Disconnect(); conn = nil end
+			for inst, props in pairs(recs) do
+				if inst.Parent then
+					for prop, v in pairs(props) do pcall(function() inst[prop] = v end) end
+				end
+			end
+			table.clear(recs)
+			if onStop then pcall(onStop) end
+		end
+		return f
+	end
+
+	-- Fix Lag: tắt hiệu ứng, bóng đổ, hậu kỳ, hạ chất lượng đồ họa
+	local origQuality
+	local fixLag = feature(function() return workspace end, function(d, mark)
+		if d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Beam") or d:IsA("Fire")
+			or d:IsA("Smoke") or d:IsA("Sparkles") then
+			mark(d, "Enabled", false)
+		end
+	end, function(mark)
+		mark(Lighting, "GlobalShadows", false)
+		for _, e in ipairs(Lighting:GetChildren()) do
+			if e:IsA("PostEffect") or e:IsA("Atmosphere") then pcall(function() mark(e, "Enabled", false) end) end
+		end
+		local terrain = workspace:FindFirstChildOfClass("Terrain")
+		if terrain then mark(terrain, "WaterWaveSize", 0); mark(terrain, "WaterReflectance", 0) end
+		pcall(function()
+			local r = settings().Rendering
+			origQuality = origQuality or r.QualityLevel
+			r.QualityLevel = Enum.QualityLevel.Level01
+		end)
+	end, function()
+		pcall(function()
+			if origQuality then settings().Rendering.QualityLevel = origQuality; origQuality = nil end
+		end)
+	end)
+
+	-- Boost Fps: vật liệu đơn giản, bỏ phản chiếu và decal/texture (bỏ qua nhân vật)
+	local function isCharacterPart(d)
+		return d:FindFirstAncestorOfClass("Model") and d:FindFirstAncestorOfClass("Model"):FindFirstChildOfClass("Humanoid") ~= nil
+	end
+	local boost = feature(function() return workspace end, function(d, mark)
+		if d:IsA("BasePart") and not d:IsA("Terrain") and not isCharacterPart(d) then
+			mark(d, "Material", Enum.Material.SmoothPlastic)
+			mark(d, "Reflectance", 0)
+		elseif (d:IsA("Decal") or d:IsA("Texture")) and not isCharacterPart(d) then
+			mark(d, "Transparency", 1)
+		end
+	end)
+
+	-- Clear Map (xóa đá): ẩn hình các phần có tên rock / stone / boulder trong workspace.Map
+	local function nameIsRock(n)
+		n = n:lower()
+		return n:find("rock", 1, true) or n:find("stone", 1, true) or n:find("boulder", 1, true)
+	end
+	local clearMap = feature(function() return workspace:FindFirstChild("Map") end, function(d, mark)
+		if not d:IsA("BasePart") or d:IsA("Terrain") then return end
+		local hit = nameIsRock(d.Name)
+		local a = d.Parent
+		for _ = 1, 3 do -- kiểm tra tên của tối đa 3 cấp cha (vd: Model "Rocks")
+			if hit or not a or a == workspace then break end
+			hit = nameIsRock(a.Name)
+			a = a.Parent
+		end
+		if hit then
+			mark(d, "Transparency", 1)
+			for _, c in ipairs(d:GetChildren()) do
+				if c:IsA("Decal") or c:IsA("Texture") then mark(c, "Transparency", 1) end
+			end
+		end
+	end)
+
+	local function bind(key, f)
+		local function sync()
+			if cfg.Setting[key] then f.start() else f.stop() end
+		end
+		Hooks[key] = sync
+		sync() -- áp dụng giá trị đã lưu khi mở menu
+	end
+	bind("Fix Lag", fixLag)
+	bind("Boost Fps", boost)
+	bind("Clear Map", clearMap)
+end
+
+-- ===== Giữ logo để xem các chức năng đang bật =====
+local panelToken = 0
+activePanel = new("Frame", {
+	Name = "HalloweenActiveList", Visible = false, BackgroundColor3 = C.panel,
+	Size = UDim2.fromOffset(260, 80), ZIndex = 60,
+}, gui)
+corner(activePanel, 12)
+stroke(activePanel, C.border, 2)
+local panelTitle = new("TextLabel", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 6), Size = UDim2.new(1, -24, 0, 22),
+	Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = C.yellow,
+	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 61, Text = "",
+}, activePanel)
+local panelList = new("ScrollingFrame", {
+	BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(8, 32),
+	Size = UDim2.new(1, -16, 1, -40), ScrollBarThickness = 3, ScrollBarImageColor3 = C.orange,
+	CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 61,
+}, activePanel)
+new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, panelList)
+
+local PANEL_W, PANEL_ROW, PANEL_MAX_ROWS = 260, 22, 12
+local function collectActive()
+	local items = {}
+	local function addSection(sec)
+		local data = cfg[sec]
+		if type(data) ~= "table" then return end
+		for _, k in ipairs(sortedKeys(data)) do
+			if data[k] == true then items[#items + 1] = { tab = tabName(sec), name = k } end
+		end
+	end
+	for _, sec in ipairs(order) do
+		if not MERGED[sec] then -- tab đã gộp được duyệt qua GROUPS của tab cha
+			addSection(sec)
+			for _, g in ipairs(GROUPS[sec] or {}) do
+				if g ~= sec and g ~= "Customize" then addSection(g) end -- Customize chỉ là tuỳ chỉnh giao diện logo/menu
+			end
+		end
+	end
+	return items
+end
+
+local function placeActivePanel(w, h)
+	local vp = gui.AbsoluteSize
+	local ap, as = toggleButton.AbsolutePosition, toggleButton.AbsoluteSize
+	local onLeftHalf = (ap.X + as.X / 2) < vp.X / 2
+	local x = onLeftHalf and (ap.X + as.X + 10) or (ap.X - w - 10)
+	local y = ap.Y + as.Y / 2 - h / 2
+	x = math.clamp(x, 8, math.max(8, vp.X - w - 8))
+	y = math.clamp(y, 8, math.max(8, vp.Y - h - 8))
+	activePanel.Position = UDim2.fromOffset(x, y)
+end
+
+hideActivePanel = function()
+	panelToken = panelToken + 1
+	activePanel.Visible = false
+end
+
+showActivePanel = function()
+	for _, c in ipairs(panelList:GetChildren()) do
+		if c:IsA("TextLabel") then c:Destroy() end
+	end
+	local items = collectActive()
+	panelTitle.Text = (isVI() and "🎃 Đang bật (" or "🎃 Active (") .. #items .. ")"
+	if #items == 0 then
+		items = { { tab = "", name = isVI() and "Chưa có chức năng nào bật" or "No feature is on" } }
+	end
+	for i, it in ipairs(items) do
+		new("TextLabel", {
+			LayoutOrder = i, BackgroundTransparency = 1, Size = UDim2.new(1, -6, 0, PANEL_ROW - 2),
+			Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = C.text, ZIndex = 62,
+			TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+			RichText = false,
+			Text = it.tab ~= "" and ("● [" .. it.tab .. "] " .. it.name) or it.name,
+		}, panelList)
+	end
+	local h = 40 + math.min(#items, PANEL_MAX_ROWS) * PANEL_ROW
+	activePanel.Size = UDim2.fromOffset(PANEL_W, h)
+	placeActivePanel(PANEL_W, h)
+	activePanel.Visible = true
+
+	panelToken = panelToken + 1
+	local myToken = panelToken
+	task.delay(8, function() -- tự ẩn sau 8 giây
+		if panelToken == myToken then hideActivePanel() end
+	end)
+end
+
+
+-- ===== Tùy chỉnh vị trí menu / logo =====
+local MENU_ANCHOR = {
+	["Center"] = { 0.5, 0.5 }, ["Top Left"] = { 0, 0 }, ["Top"] = { 0.5, 0 }, ["Top Right"] = { 1, 0 },
+	["Bottom Left"] = { 0, 1 }, ["Bottom"] = { 0.5, 1 }, ["Bottom Right"] = { 1, 1 },
+}
+local function num(key, default, lo, hi)
+	local n = tonumber(cfg.Customize[key]) or default
+	return math.clamp(n, lo, hi)
+end
+
+local function applyMenuPosition()
+	local a = MENU_ANCHOR[cfg.Customize["Menu Position"]] or MENU_ANCHOR.Center
+	local sc = menuScale.Scale
+	local halfW, halfH = 350 * sc, (main.Size.Y.Offset / 2) * sc
+	local ox = a[1] == 0 and (halfW + 8) or (a[1] == 1 and -(halfW + 8)) or 0
+	local oy = a[2] == 0 and (halfH + 8) or (a[2] == 1 and -(halfH + 8)) or 0
+	main.Position = UDim2.new(a[1], ox + num("Menu Offset X", 0, -2000, 2000), a[2], oy + num("Menu Offset Y", 0, -2000, 2000))
+end
+
+local function applyLogoSize()
+	local s = num("Logo Size", 44, 28, 90)
+	toggleButton.Size = UDim2.fromOffset(s, s)
+end
+
+local function applyLogoPosition()
+	local s = num("Logo Size", 44, 28, 90)
+	local m = s / 2 + 12
+	local p = cfg.Customize["Logo Position"]
+	if p == "Right" then toggleButton.Position = UDim2.new(1, -m, 0.5, 0)
+	elseif p == "Top" then toggleButton.Position = UDim2.new(0.5, 0, 0, m)
+	elseif p == "Bottom" then toggleButton.Position = UDim2.new(0.5, 0, 1, -m)
+	else toggleButton.Position = UDim2.new(0, m, 0.5, 0) end
+end
+
+Hooks["Menu Position"] = applyMenuPosition
+Hooks["Menu Offset X"] = applyMenuPosition
+Hooks["Menu Offset Y"] = applyMenuPosition
+Hooks["Menu Scale"] = function()
+	userScale = num("Menu Scale", 100, 50, 130) / 100
+	fitMenuToScreen()
+	applyMenuPosition()
+end
+Hooks["Logo Position"] = applyLogoPosition
+Hooks["Logo Size"] = function() applyLogoSize(); applyLogoPosition() end
+
+-- ===== Xóa thông báo (Setting > Remove Notifications) =====
+-- Ẩn các ScreenGui thông báo của game (tên có chữ "notif"); tắt công tắc hoặc xóa menu sẽ khôi phục lại.
+local notifHidden, notifConn = {}, nil
+local function isNotifGui(o)
+	return o ~= gui and o:IsA("ScreenGui") and o.Name:lower():find("notif", 1, true) ~= nil
+end
+local function hideNotif(o)
+	if o.Enabled then notifHidden[o] = true; o.Enabled = false end
+end
+local function applyNotifications()
+	if cfg.Setting["Remove Notifications"] then
+		for _, o in ipairs(playerGui:GetChildren()) do
+			if isNotifGui(o) then hideNotif(o) end
+		end
+		if not notifConn then
+			notifConn = playerGui.ChildAdded:Connect(function(o)
+				task.defer(function()
+					if cfg.Setting["Remove Notifications"] and isNotifGui(o) then hideNotif(o) end
+				end)
+			end)
+		end
+	else
+		if notifConn then notifConn:Disconnect(); notifConn = nil end
+		for o in pairs(notifHidden) do
+			if o.Parent then o.Enabled = true end
+		end
+		table.clear(notifHidden)
+	end
+end
+Hooks["Remove Notifications"] = applyNotifications
+restoreNotifications = function()
+	if notifConn then notifConn:Disconnect(); notifConn = nil end
+	for o in pairs(notifHidden) do
+		if o.Parent then o.Enabled = true end
+	end
+	table.clear(notifHidden)
+end
+
+-- Áp dụng giá trị đã lưu khi mở menu
+userScale = num("Menu Scale", 100, 50, 130) / 100
+fitMenuToScreen()
+applyMenuPosition()
+applyLogoSize()
+applyLogoPosition()
+applyNotifications()
